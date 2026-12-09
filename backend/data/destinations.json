@@ -1,377 +1,2518 @@
 [
-    {
-        "id": "mcleodganj",
-        "name": "McLeodganj",
-        "state": "Himachal Pradesh",
-        "country": "India",
-        "lat": 32.2426,
-        "lng": 76.3213,
-        "tags": ["mountains", "cafes", "photography", "trek", "spiritual", "peaceful"],
-        "moods": ["relaxing", "spiritual", "adventurous", "photography", "relaxed adventure"],
-        "groups": ["friends", "solo", "couple"],
-        "best_seasons": ["winter", "spring", "summer"],
-        "ideal_days": [3, 4],
-        "base_cost": 13800,
-        "weather_profile": "Cold and scenic",
-        "popularity": 72,
-        "rating": 4.7,
-        "image": "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1100&q=80",
-        "description": "Mountain cafes, monasteries, viewpoints, and short treks with strong budget fit.",
-        "reviews": [
-            "Travelers loved the peaceful cafes, mountain views, and Tibetan food.",
-            "Weekends can get crowded around the main square.",
-            "Great for photography and relaxed hikes."
-        ],
-        "hidden_gems": ["Naddi sunset point", "Dharamkot lanes", "Quiet book cafes"],
-        "attractions": ["Bhagsu waterfall", "Namgyal monastery", "Triund trail"],
-        "hotels": [
-            {"name": "Bhagsu Backpacker House", "price": 1500, "rating": 4.4, "type": "workcation"},
-            {"name": "Dharamkot View Stay", "price": 2600, "rating": 4.6, "type": "family"},
-            {"name": "Cloudline Boutique", "price": 5200, "rating": 4.8, "type": "luxury"}
-        ]
-    },
-    {
-        "id": "kasol",
-        "name": "Kasol",
-        "state": "Himachal Pradesh",
-        "country": "India",
-        "lat": 32.0100,
-        "lng": 77.3150,
-        "tags": ["mountains", "cafes", "trek", "party", "river", "backpacking"],
-        "moods": ["adventurous", "party", "backpacking", "relaxed adventure"],
-        "groups": ["friends", "solo"],
-        "best_seasons": ["spring", "summer", "autumn"],
-        "ideal_days": [3, 4, 5],
-        "base_cost": 14700,
-        "weather_profile": "Cool riverside climate",
-        "popularity": 86,
-        "rating": 4.5,
-        "image": "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1100&q=80",
-        "description": "Riverside stays, hikes, music cafes, and backpacking energy for friend groups.",
-        "reviews": [
-            "People loved the river views, trails, and cafe culture.",
-            "The main market gets busy in season.",
-            "Best for friends who want an energetic mountain escape."
-        ],
-        "hidden_gems": ["Chalal trail", "Grahan village", "Quiet Parvati river bends"],
-        "attractions": ["Parvati river", "Chalal village", "Manikaran"],
-        "hotels": [
-            {"name": "Parvati River Hostel", "price": 1300, "rating": 4.3, "type": "backpacking"},
-            {"name": "Woodsmoke Cottage", "price": 3100, "rating": 4.5, "type": "family"},
-            {"name": "Alpine Glass Villa", "price": 6200, "rating": 4.7, "type": "luxury"}
-        ]
-    },
-    {
-        "id": "rishikesh",
-        "name": "Rishikesh",
-        "state": "Uttarakhand",
-        "country": "India",
-        "lat": 30.0869,
-        "lng": 78.2676,
-        "tags": ["river", "rafting", "spiritual", "cafes", "adventure", "yoga"],
-        "moods": ["adventurous", "spiritual", "relaxing", "relaxed adventure"],
-        "groups": ["friends", "family", "solo", "couple"],
-        "best_seasons": ["winter", "spring", "autumn"],
-        "ideal_days": [2, 3],
-        "base_cost": 11900,
-        "weather_profile": "Pleasant near the Ganga",
-        "popularity": 78,
+  {
+    "id": "mcleodganj",
+    "name": "McLeodganj",
+    "state": "Himachal Pradesh",
+    "region": "north",
+    "lat": 32.2426,
+    "lng": 76.3213,
+    "tags": [
+      "mountains",
+      "cafes",
+      "photography",
+      "trek",
+      "spiritual",
+      "peaceful",
+      "budget"
+    ],
+    "moods": [
+      "relaxing",
+      "spiritual",
+      "adventurous",
+      "peaceful"
+    ],
+    "groups": [
+      "friends",
+      "solo",
+      "couple"
+    ],
+    "best_seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "ideal_days": [
+      3,
+      4
+    ],
+    "base_cost": 13800,
+    "popularity": 72,
+    "rating": 4.7,
+    "altitude_m": 2082,
+    "weather_profile": "Cool mountain air, cold winters",
+    "image": null,
+    "description": "Tibetan monasteries, slow mountain cafes, and the Triund ridge hike — the easiest Himalayan weekend from Delhi.",
+    "reviews": [
+      "Peaceful cafes, mountain views, and great Tibetan food.",
+      "The main square gets crowded on weekends.",
+      "Great for photography and relaxed hikes."
+    ],
+    "pois": [
+      {
+        "name": "Namgyal Monastery",
+        "type": "attraction",
+        "lat": 32.2329,
+        "lng": 76.3245,
+        "blurb": "The Dalai Lama's temple complex; quiet in the early morning.",
+        "duration_min": 75,
+        "entry_cost": 0,
+        "id": "mcleodganj-0"
+      },
+      {
+        "name": "Bhagsu Waterfall",
+        "type": "attraction",
+        "lat": 32.2468,
+        "lng": 76.3335,
+        "blurb": "Short walk from town, busy after 11am.",
+        "duration_min": 90,
+        "entry_cost": 0,
+        "id": "mcleodganj-1"
+      },
+      {
+        "name": "Triund Trail",
+        "type": "attraction",
+        "lat": 32.2604,
+        "lng": 76.354,
+        "blurb": "9 km round trip ridge hike with Dhauladhar views.",
+        "duration_min": 360,
+        "entry_cost": 0,
+        "id": "mcleodganj-2"
+      },
+      {
+        "name": "Naddi Sunset Point",
+        "type": "gem",
+        "lat": 32.253,
+        "lng": 76.309,
+        "blurb": "Wide valley views, far fewer people than town viewpoints.",
+        "duration_min": 60,
+        "entry_cost": 0,
+        "id": "mcleodganj-3"
+      },
+      {
+        "name": "Dharamkot Lanes",
+        "type": "gem",
+        "lat": 32.2495,
+        "lng": 76.329,
+        "blurb": "Village lanes with yoga studios and slow cafes.",
+        "duration_min": 120,
+        "entry_cost": 0,
+        "id": "mcleodganj-4"
+      },
+      {
+        "name": "Tibet Museum",
+        "type": "attraction",
+        "lat": 32.2333,
+        "lng": 76.324,
+        "blurb": "Small, moving museum on Tibetan history.",
+        "duration_min": 60,
+        "entry_cost": 0,
+        "id": "mcleodganj-5"
+      },
+      {
+        "name": "Jogiwara Road Momos",
+        "type": "food",
+        "lat": 32.2405,
+        "lng": 76.322,
+        "blurb": "Cheap thukpa and momo shacks.",
+        "duration_min": 45,
+        "entry_cost": 0,
+        "id": "mcleodganj-6"
+      }
+    ],
+    "hotels": [
+      {
+        "name": "Bhagsu Backpacker House",
+        "price": 1500,
+        "rating": 4.4,
+        "type": "backpacking",
+        "lat": 32.2455,
+        "lng": 76.33
+      },
+      {
+        "name": "Dharamkot View Stay",
+        "price": 2600,
         "rating": 4.6,
-        "image": "https://images.unsplash.com/photo-1580100586938-02822d99c4a8?auto=format&fit=crop&w=1100&q=80",
-        "description": "Rafting, yoga cafes, river walks, evening aarti, and quick access from Delhi.",
-        "reviews": [
-            "Travelers loved rafting, river cafes, and spiritual evenings.",
-            "Tapovan is lively but still manageable on weekdays.",
-            "Good balance of adventure and calm."
-        ],
-        "hidden_gems": ["Secret beach", "Neer Garh waterfall", "Quiet Tapovan cafes"],
-        "attractions": ["Laxman Jhula", "Ganga aarti", "Neer Garh waterfall"],
-        "hotels": [
-            {"name": "Tapovan Work Hostel", "price": 1100, "rating": 4.2, "type": "workcation"},
-            {"name": "Ganga Courtyard Stay", "price": 2800, "rating": 4.5, "type": "family"},
-            {"name": "Riverfront Retreat", "price": 6800, "rating": 4.8, "type": "luxury"}
-        ]
-    },
-    {
-        "id": "lansdowne",
-        "name": "Lansdowne",
-        "state": "Uttarakhand",
-        "country": "India",
-        "lat": 29.8377,
-        "lng": 78.6871,
-        "tags": ["peaceful", "cold", "photography", "forest", "budget", "weekend"],
-        "moods": ["relaxing", "photography", "peaceful"],
-        "groups": ["couple", "family", "friends", "solo"],
-        "best_seasons": ["winter", "spring", "summer"],
-        "ideal_days": [2, 3],
-        "base_cost": 9000,
-        "weather_profile": "Cold and calm",
-        "popularity": 45,
-        "rating": 4.3,
-        "image": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1100&q=80",
-        "description": "A quiet hill escape for low-crowd weekends, pine forests, and simple cafes.",
-        "reviews": [
-            "Travelers liked the silence, pine walks, and low crowd level.",
-            "Food options are simple but reliable.",
-            "A strong pick for peaceful budget travel."
-        ],
-        "hidden_gems": ["Tip-in-Top sunrise", "Bhulla Tal walk", "Quiet cantonment viewpoints"],
-        "attractions": ["Tip-in-Top", "Bhulla Tal", "St. Mary's Church"],
-        "hotels": [
-            {"name": "Pine Budget Homestay", "price": 950, "rating": 4.1, "type": "budget"},
-            {"name": "Forest Window Stay", "price": 2400, "rating": 4.4, "type": "family"},
-            {"name": "Cantonment Heritage Villa", "price": 5100, "rating": 4.6, "type": "luxury"}
-        ]
-    },
-    {
-        "id": "jaipur",
-        "name": "Jaipur",
-        "state": "Rajasthan",
-        "country": "India",
-        "lat": 26.9124,
-        "lng": 75.7873,
-        "tags": ["heritage", "food", "photography", "luxury", "shopping", "culture"],
-        "moods": ["luxury", "photography", "relaxing"],
-        "groups": ["family", "couple", "friends"],
-        "best_seasons": ["winter", "autumn"],
-        "ideal_days": [2, 3],
-        "base_cost": 12500,
-        "weather_profile": "Dry and pleasant in winter",
-        "popularity": 80,
-        "rating": 4.6,
-        "image": "https://images.unsplash.com/photo-1599661046827-dacde6976549?auto=format&fit=crop&w=1100&q=80",
-        "description": "Forts, palaces, markets, street food, and colorful photo spots.",
-        "reviews": [
-            "Travelers loved forts, markets, and local food.",
-            "Popular monuments are busiest late morning.",
-            "Excellent destination for culture and photography."
-        ],
-        "hidden_gems": ["Panna Meena stepwell", "Nahargarh sunrise", "Local block-print lanes"],
-        "attractions": ["Amber Fort", "City Palace", "Hawa Mahal"],
-        "hotels": [
-            {"name": "Pink City Hostel", "price": 1200, "rating": 4.2, "type": "budget"},
-            {"name": "Haveli Family Stay", "price": 3300, "rating": 4.5, "type": "family"},
-            {"name": "Royal Courtyard Palace", "price": 7800, "rating": 4.9, "type": "luxury"}
-        ]
-    },
-    {
-        "id": "udaipur",
-        "name": "Udaipur",
-        "state": "Rajasthan",
-        "country": "India",
-        "lat": 24.5854,
-        "lng": 73.7125,
-        "tags": ["lakes", "luxury", "photography", "romantic", "food", "culture"],
-        "moods": ["luxury", "relaxing", "photography"],
-        "groups": ["couple", "family", "friends"],
-        "best_seasons": ["winter", "autumn"],
-        "ideal_days": [3, 4],
-        "base_cost": 17000,
-        "weather_profile": "Pleasant lake weather",
-        "popularity": 76,
+        "type": "family",
+        "lat": 32.249,
+        "lng": 76.3275
+      },
+      {
+        "name": "Cloudline Boutique",
+        "price": 5200,
         "rating": 4.8,
-        "image": "https://images.unsplash.com/photo-1598091383021-15ddea10925d?auto=format&fit=crop&w=1100&q=80",
-        "description": "Lakes, palaces, rooftop restaurants, slow travel, and premium romantic vibes.",
-        "reviews": [
-            "Travelers loved lake views, rooftops, and old-city walks.",
-            "Premium stays are expensive near peak season.",
-            "Excellent for couples and slow luxury travel."
-        ],
-        "hidden_gems": ["Badi Lake", "Sajjangarh sunset edges", "Old-city art lanes"],
-        "attractions": ["Lake Pichola", "City Palace", "Sajjangarh"],
-        "hotels": [
-            {"name": "Old City Backpackers", "price": 1400, "rating": 4.2, "type": "budget"},
-            {"name": "Lake Lane Homestay", "price": 3600, "rating": 4.6, "type": "family"},
-            {"name": "Lake Palace View Resort", "price": 9200, "rating": 4.9, "type": "luxury"}
-        ]
-    },
-    {
+        "type": "luxury",
+        "lat": 32.24,
+        "lng": 76.319
+      },
+      {
+        "name": "Ridge Workspace Inn",
+        "price": 2100,
+        "rating": 4.5,
+        "type": "workcation",
+        "lat": 32.244,
+        "lng": 76.323
+      }
+    ],
+    "country": "India",
+    "attractions": [
+      "Namgyal Monastery",
+      "Bhagsu Waterfall",
+      "Triund Trail",
+      "Tibet Museum"
+    ],
+    "hidden_gems": [
+      "Naddi Sunset Point",
+      "Dharamkot Lanes"
+    ]
+  },
+  {
+    "id": "kasol",
+    "name": "Kasol",
+    "state": "Himachal Pradesh",
+    "region": "north",
+    "lat": 32.01,
+    "lng": 77.315,
+    "tags": [
+      "mountains",
+      "cafes",
+      "trek",
+      "party",
+      "river",
+      "backpacking",
+      "nature"
+    ],
+    "moods": [
+      "adventurous",
+      "party",
+      "fun",
+      "relaxing"
+    ],
+    "groups": [
+      "friends",
+      "solo"
+    ],
+    "best_seasons": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "ideal_days": [
+      3,
+      4,
+      5
+    ],
+    "base_cost": 14700,
+    "popularity": 86,
+    "rating": 4.5,
+    "altitude_m": 1580,
+    "weather_profile": "Cool riverside climate",
+    "image": null,
+    "description": "Parvati valley riverside stays, pine-forest trails, and backpacker cafes.",
+    "reviews": [
+      "River views, trails, and cafe culture.",
+      "The main market gets busy in season.",
+      "Best for friends who want an energetic mountain escape."
+    ],
+    "pois": [
+      {
+        "name": "Parvati River Bank",
+        "type": "attraction",
+        "lat": 32.0095,
+        "lng": 77.3135,
+        "blurb": "Riverside walk right from town.",
+        "duration_min": 60,
+        "entry_cost": 0,
+        "id": "kasol-0"
+      },
+      {
+        "name": "Manikaran Sahib",
+        "type": "attraction",
+        "lat": 32.0275,
+        "lng": 77.348,
+        "blurb": "Hot springs and a gurudwara with free langar.",
+        "duration_min": 120,
+        "entry_cost": 0,
+        "id": "kasol-1"
+      },
+      {
+        "name": "Chalal Village",
+        "type": "gem",
+        "lat": 32.004,
+        "lng": 77.308,
+        "blurb": "30-minute forest walk across the river.",
+        "duration_min": 120,
+        "entry_cost": 0,
+        "id": "kasol-2"
+      },
+      {
+        "name": "Grahan Village",
+        "type": "gem",
+        "lat": 32.05,
+        "lng": 77.355,
+        "blurb": "Steep half-day hike to a remote wooden village.",
+        "duration_min": 360,
+        "entry_cost": 0,
+        "id": "kasol-3"
+      },
+      {
+        "name": "Tosh Village",
+        "type": "attraction",
+        "lat": 32.017,
+        "lng": 77.45,
+        "blurb": "Terraced village at the end of the valley road.",
+        "duration_min": 240,
+        "entry_cost": 0,
+        "id": "kasol-4"
+      },
+      {
+        "name": "Kheerganga Trek Start (Barshaini)",
+        "type": "attraction",
+        "lat": 32.028,
+        "lng": 77.428,
+        "blurb": "Trailhead for the hot-spring meadow trek.",
+        "duration_min": 480,
+        "entry_cost": 0,
+        "id": "kasol-5"
+      }
+    ],
+    "hotels": [
+      {
+        "name": "Parvati River Hostel",
+        "price": 1300,
+        "rating": 4.3,
+        "type": "backpacking",
+        "lat": 32.011,
+        "lng": 77.316
+      },
+      {
+        "name": "Woodsmoke Cottage",
+        "price": 3100,
+        "rating": 4.5,
+        "type": "family",
+        "lat": 32.008,
+        "lng": 77.312
+      },
+      {
+        "name": "Alpine Glass Villa",
+        "price": 6200,
+        "rating": 4.7,
+        "type": "luxury",
+        "lat": 32.013,
+        "lng": 77.319
+      },
+      {
+        "name": "Pinecode Workstay",
+        "price": 1900,
+        "rating": 4.4,
+        "type": "workcation",
+        "lat": 32.009,
+        "lng": 77.317
+      }
+    ],
+    "country": "India",
+    "attractions": [
+      "Parvati River Bank",
+      "Manikaran Sahib",
+      "Tosh Village",
+      "Kheerganga Trek Start (Barshaini)"
+    ],
+    "hidden_gems": [
+      "Chalal Village",
+      "Grahan Village"
+    ]
+  },
+  {
+    "id": "rishikesh",
+    "name": "Rishikesh",
+    "state": "Uttarakhand",
+    "region": "north",
+    "lat": 30.0869,
+    "lng": 78.2676,
+    "tags": [
+      "river",
+      "rafting",
+      "spiritual",
+      "cafes",
+      "adventure",
+      "yoga",
+      "budget"
+    ],
+    "moods": [
+      "adventurous",
+      "spiritual",
+      "relaxing",
+      "peaceful"
+    ],
+    "groups": [
+      "friends",
+      "family",
+      "solo",
+      "couple"
+    ],
+    "best_seasons": [
+      "autumn",
+      "winter",
+      "spring"
+    ],
+    "ideal_days": [
+      2,
+      3
+    ],
+    "base_cost": 11900,
+    "popularity": 78,
+    "rating": 4.6,
+    "altitude_m": 372,
+    "weather_profile": "Mild winters, hot summers, heavy monsoon",
+    "image": null,
+    "description": "Ganga rafting, yoga ashrams, riverside cafes and the evening aarti — 5–6 hours from Delhi.",
+    "reviews": [
+      "Rafting, river cafes, and spiritual evenings.",
+      "Tapovan is lively but manageable on weekdays.",
+      "Good balance of adventure and calm."
+    ],
+    "pois": [
+      {
+        "name": "Laxman Jhula",
+        "type": "attraction",
+        "lat": 30.1245,
+        "lng": 78.329,
+        "blurb": "Iconic suspension bridge area with cafes.",
+        "duration_min": 60,
+        "entry_cost": 0,
+        "id": "rishikesh-0"
+      },
+      {
+        "name": "Parmarth Niketan Ganga Aarti",
+        "type": "attraction",
+        "lat": 30.1215,
+        "lng": 78.311,
+        "blurb": "Evening aarti at sunset; arrive 30 min early.",
+        "duration_min": 75,
+        "entry_cost": 0,
+        "id": "rishikesh-1"
+      },
+      {
+        "name": "Beatles Ashram",
+        "type": "attraction",
+        "lat": 30.117,
+        "lng": 78.317,
+        "blurb": "Graffiti-covered ruins of the Maharishi ashram.",
+        "duration_min": 90,
+        "entry_cost": 150,
+        "id": "rishikesh-2"
+      },
+      {
+        "name": "Shivpuri Rafting Point",
+        "type": "attraction",
+        "lat": 30.14,
+        "lng": 78.39,
+        "blurb": "16 km rafting stretch, Sept–June.",
+        "duration_min": 180,
+        "entry_cost": 600,
+        "id": "rishikesh-3"
+      },
+      {
+        "name": "Neer Garh Waterfall",
+        "type": "gem",
+        "lat": 30.134,
+        "lng": 78.342,
+        "blurb": "Tiered waterfall, short uphill walk.",
+        "duration_min": 120,
+        "entry_cost": 30,
+        "id": "rishikesh-4"
+      },
+      {
+        "name": "Vashishtha Gufa",
+        "type": "gem",
+        "lat": 30.163,
+        "lng": 78.444,
+        "blurb": "Quiet meditation cave by a white-sand riverbank.",
+        "duration_min": 90,
+        "entry_cost": 0,
+        "id": "rishikesh-5"
+      },
+      {
+        "name": "Tapovan Cafes",
+        "type": "food",
+        "lat": 30.127,
+        "lng": 78.323,
+        "blurb": "Rooftop cafes with river views.",
+        "duration_min": 60,
+        "entry_cost": 0,
+        "id": "rishikesh-6"
+      }
+    ],
+    "hotels": [
+      {
+        "name": "Tapovan Work Hostel",
+        "price": 1100,
+        "rating": 4.2,
+        "type": "workcation",
+        "lat": 30.128,
+        "lng": 78.324
+      },
+      {
+        "name": "Ganga Courtyard Stay",
+        "price": 2800,
+        "rating": 4.5,
+        "type": "family",
+        "lat": 30.12,
+        "lng": 78.315
+      },
+      {
+        "name": "Riverfront Retreat",
+        "price": 6800,
+        "rating": 4.8,
+        "type": "luxury",
+        "lat": 30.11,
+        "lng": 78.305
+      },
+      {
+        "name": "Rafters Bunkhouse",
+        "price": 900,
+        "rating": 4.1,
+        "type": "backpacking",
+        "lat": 30.13,
+        "lng": 78.326
+      }
+    ],
+    "country": "India",
+    "attractions": [
+      "Laxman Jhula",
+      "Parmarth Niketan Ganga Aarti",
+      "Beatles Ashram",
+      "Shivpuri Rafting Point"
+    ],
+    "hidden_gems": [
+      "Neer Garh Waterfall",
+      "Vashishtha Gufa"
+    ]
+  },
+  {
+    "id": "lansdowne",
+    "name": "Lansdowne",
+    "state": "Uttarakhand",
+    "region": "north",
+    "lat": 29.8377,
+    "lng": 78.6871,
+    "tags": [
+      "peaceful",
+      "forest",
+      "photography",
+      "budget",
+      "weekend",
+      "mountains",
+      "nature"
+    ],
+    "moods": [
+      "relaxing",
+      "peaceful"
+    ],
+    "groups": [
+      "couple",
+      "family",
+      "friends",
+      "solo"
+    ],
+    "best_seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "ideal_days": [
+      2,
+      3
+    ],
+    "base_cost": 9200,
+    "popularity": 48,
+    "rating": 4.4,
+    "altitude_m": 1706,
+    "weather_profile": "Cool, misty cantonment hill climate",
+    "image": null,
+    "description": "A quiet army cantonment town with oak forests, colonial churches, and zero nightlife — a true switch-off weekend.",
+    "reviews": [
+      "Very calm and clean.",
+      "Not much to do — that is the point.",
+      "Food options are limited, plan meals at your stay."
+    ],
+    "pois": [
+      {
+        "name": "Tip-n-Top Viewpoint",
+        "type": "attraction",
+        "lat": 29.832,
+        "lng": 78.68,
+        "blurb": "Himalayan views on clear mornings.",
+        "duration_min": 45,
+        "entry_cost": 0,
+        "id": "lansdowne-0"
+      },
+      {
+        "name": "Bhulla Tal",
+        "type": "attraction",
+        "lat": 29.842,
+        "lng": 78.683,
+        "blurb": "Small lake with boating, run by the army.",
+        "duration_min": 60,
+        "entry_cost": 50,
+        "id": "lansdowne-1"
+      },
+      {
+        "name": "St. Mary's Church",
+        "type": "attraction",
+        "lat": 29.839,
+        "lng": 78.685,
+        "blurb": "Colonial-era church and small museum.",
+        "duration_min": 40,
+        "entry_cost": 0,
+        "id": "lansdowne-2"
+      },
+      {
+        "name": "Tarkeshwar Mahadev",
+        "type": "gem",
+        "lat": 29.81,
+        "lng": 78.57,
+        "blurb": "Forest temple ringed by deodar trees, ~35 km away.",
+        "duration_min": 150,
+        "entry_cost": 0,
+        "id": "lansdowne-3"
+      },
+      {
+        "name": "Darwan Singh Museum",
+        "type": "attraction",
+        "lat": 29.837,
+        "lng": 78.689,
+        "blurb": "Garhwal Rifles regimental museum.",
+        "duration_min": 60,
+        "entry_cost": 50,
+        "id": "lansdowne-4"
+      }
+    ],
+    "hotels": [
+      {
+        "name": "Pine Budget Homestay",
+        "price": 950,
+        "rating": 4.1,
+        "type": "budget",
+        "lat": 29.836,
+        "lng": 78.686
+      },
+      {
+        "name": "Forest Window Stay",
+        "price": 2400,
+        "rating": 4.4,
+        "type": "family",
+        "lat": 29.84,
+        "lng": 78.69
+      },
+      {
+        "name": "Cantonment Heritage Villa",
+        "price": 5100,
+        "rating": 4.6,
+        "type": "luxury",
+        "lat": 29.835,
+        "lng": 78.683
+      }
+    ],
+    "country": "India",
+    "attractions": [
+      "Tip-n-Top Viewpoint",
+      "Bhulla Tal",
+      "St. Mary's Church",
+      "Darwan Singh Museum"
+    ],
+    "hidden_gems": [
+      "Tarkeshwar Mahadev"
+    ]
+  },
+  {
+    "id": "jaipur",
+    "name": "Jaipur",
+    "state": "Rajasthan",
+    "region": "west",
+    "lat": 26.9124,
+    "lng": 75.7873,
+    "tags": [
+      "heritage",
+      "food",
+      "photography",
+      "luxury",
+      "shopping",
+      "culture"
+    ],
+    "moods": [
+      "luxury",
+      "relaxing",
+      "romantic"
+    ],
+    "groups": [
+      "family",
+      "couple",
+      "friends"
+    ],
+    "best_seasons": [
+      "winter",
+      "autumn"
+    ],
+    "ideal_days": [
+      2,
+      3
+    ],
+    "base_cost": 12500,
+    "popularity": 80,
+    "rating": 4.6,
+    "altitude_m": 431,
+    "weather_profile": "Dry; pleasant winters, very hot summers",
+    "image": null,
+    "description": "Forts, palaces, bazaars, block-print workshops, and Rajasthani street food.",
+    "reviews": [
+      "Forts, markets, and local food are the highlights.",
+      "Popular monuments are busiest late morning.",
+      "Excellent for culture and photography."
+    ],
+    "pois": [
+      {
+        "name": "Amber Fort",
+        "type": "attraction",
+        "lat": 26.9855,
+        "lng": 75.8513,
+        "blurb": "Hilltop fort; go at opening to beat crowds.",
+        "duration_min": 150,
+        "entry_cost": 200,
+        "id": "jaipur-0"
+      },
+      {
+        "name": "City Palace",
+        "type": "attraction",
+        "lat": 26.9258,
+        "lng": 75.8237,
+        "blurb": "Royal residence and museum in the old city.",
+        "duration_min": 90,
+        "entry_cost": 300,
+        "id": "jaipur-1"
+      },
+      {
+        "name": "Hawa Mahal",
+        "type": "attraction",
+        "lat": 26.9239,
+        "lng": 75.8267,
+        "blurb": "Best seen from the cafes opposite at sunrise.",
+        "duration_min": 40,
+        "entry_cost": 50,
+        "id": "jaipur-2"
+      },
+      {
+        "name": "Jantar Mantar",
+        "type": "attraction",
+        "lat": 26.9248,
+        "lng": 75.8246,
+        "blurb": "UNESCO-listed astronomical instruments.",
+        "duration_min": 60,
+        "entry_cost": 50,
+        "id": "jaipur-3"
+      },
+      {
+        "name": "Panna Meena ka Kund",
+        "type": "gem",
+        "lat": 26.9875,
+        "lng": 75.855,
+        "blurb": "Geometric stepwell near Amber.",
+        "duration_min": 30,
+        "entry_cost": 0,
+        "id": "jaipur-4"
+      },
+      {
+        "name": "Nahargarh Fort",
+        "type": "gem",
+        "lat": 26.9375,
+        "lng": 75.8155,
+        "blurb": "Sunset over the whole city.",
+        "duration_min": 120,
+        "entry_cost": 200,
+        "id": "jaipur-5"
+      },
+      {
+        "name": "Johari & Bapu Bazaar",
+        "type": "food",
+        "lat": 26.92,
+        "lng": 75.825,
+        "blurb": "Textiles, jewellery, and lassi stops.",
+        "duration_min": 120,
+        "entry_cost": 0,
+        "id": "jaipur-6"
+      }
+    ],
+    "hotels": [
+      {
+        "name": "Pink City Hostel",
+        "price": 1200,
+        "rating": 4.2,
+        "type": "budget",
+        "lat": 26.922,
+        "lng": 75.818
+      },
+      {
+        "name": "Haveli Family Stay",
+        "price": 3300,
+        "rating": 4.5,
+        "type": "family",
+        "lat": 26.918,
+        "lng": 75.81
+      },
+      {
+        "name": "Royal Courtyard Palace",
+        "price": 7800,
+        "rating": 4.9,
+        "type": "luxury",
+        "lat": 26.9,
+        "lng": 75.805
+      },
+      {
+        "name": "Bani Park Workloft",
+        "price": 2200,
+        "rating": 4.4,
+        "type": "workcation",
+        "lat": 26.928,
+        "lng": 75.793
+      }
+    ],
+    "country": "India",
+    "attractions": [
+      "Amber Fort",
+      "City Palace",
+      "Hawa Mahal",
+      "Jantar Mantar"
+    ],
+    "hidden_gems": [
+      "Panna Meena ka Kund",
+      "Nahargarh Fort"
+    ]
+  },
+  {
+    "id": "udaipur",
+    "name": "Udaipur",
+    "state": "Rajasthan",
+    "region": "west",
+    "lat": 24.5854,
+    "lng": 73.7125,
+    "tags": [
+      "lakes",
+      "luxury",
+      "photography",
+      "romantic",
+      "food",
+      "culture",
+      "heritage"
+    ],
+    "moods": [
+      "luxury",
+      "relaxing",
+      "romantic"
+    ],
+    "groups": [
+      "couple",
+      "family",
+      "friends"
+    ],
+    "best_seasons": [
+      "winter",
+      "autumn",
+      "monsoon"
+    ],
+    "ideal_days": [
+      3,
+      4
+    ],
+    "base_cost": 17000,
+    "popularity": 76,
+    "rating": 4.8,
+    "altitude_m": 598,
+    "weather_profile": "Pleasant lake weather in winter",
+    "image": null,
+    "description": "Lake palaces, rooftop dinners, and old-city lanes — India's most romantic city break.",
+    "reviews": [
+      "Lake views, rooftops, and old-city walks.",
+      "Premium stays are expensive at peak season.",
+      "Excellent for couples and slow luxury travel."
+    ],
+    "pois": [
+      {
+        "name": "City Palace",
+        "type": "attraction",
+        "lat": 24.5764,
+        "lng": 73.6835,
+        "blurb": "Huge palace complex overlooking Lake Pichola.",
+        "duration_min": 120,
+        "entry_cost": 300,
+        "id": "udaipur-0"
+      },
+      {
+        "name": "Lake Pichola Boat Ride",
+        "type": "attraction",
+        "lat": 24.572,
+        "lng": 73.679,
+        "blurb": "Sunset boat from Rameshwar Ghat.",
+        "duration_min": 60,
+        "entry_cost": 400,
+        "id": "udaipur-1"
+      },
+      {
+        "name": "Bagore ki Haveli",
+        "type": "attraction",
+        "lat": 24.5797,
+        "lng": 73.6826,
+        "blurb": "Evening folk dance show at 7pm.",
+        "duration_min": 75,
+        "entry_cost": 150,
+        "id": "udaipur-2"
+      },
+      {
+        "name": "Sajjangarh Monsoon Palace",
+        "type": "gem",
+        "lat": 24.594,
+        "lng": 73.639,
+        "blurb": "Hilltop palace, best at sunset.",
+        "duration_min": 90,
+        "entry_cost": 100,
+        "id": "udaipur-3"
+      },
+      {
+        "name": "Badi Lake",
+        "type": "gem",
+        "lat": 24.62,
+        "lng": 73.643,
+        "blurb": "Quiet lake ringed by Aravalli hills.",
+        "duration_min": 60,
+        "entry_cost": 0,
+        "id": "udaipur-4"
+      },
+      {
+        "name": "Fateh Sagar Lake",
+        "type": "attraction",
+        "lat": 24.601,
+        "lng": 73.675,
+        "blurb": "Lakeside promenade and street snacks.",
+        "duration_min": 60,
+        "entry_cost": 0,
+        "id": "udaipur-5"
+      },
+      {
+        "name": "Ambrai Ghat",
+        "type": "food",
+        "lat": 24.5785,
+        "lng": 73.68,
+        "blurb": "Dinner with the best palace view.",
+        "duration_min": 90,
+        "entry_cost": 0,
+        "id": "udaipur-6"
+      }
+    ],
+    "hotels": [
+      {
+        "name": "Old City Backpackers",
+        "price": 1400,
+        "rating": 4.2,
+        "type": "backpacking",
+        "lat": 24.579,
+        "lng": 73.686
+      },
+      {
+        "name": "Lake Lane Homestay",
+        "price": 3600,
+        "rating": 4.6,
+        "type": "family",
+        "lat": 24.58,
+        "lng": 73.6815
+      },
+      {
+        "name": "Lake Palace View Resort",
+        "price": 9200,
+        "rating": 4.9,
+        "type": "luxury",
+        "lat": 24.574,
+        "lng": 73.677
+      },
+      {
+        "name": "Hanuman Ghat Studio",
+        "price": 2300,
+        "rating": 4.4,
+        "type": "workcation",
+        "lat": 24.5795,
+        "lng": 73.6795
+      }
+    ],
+    "country": "India",
+    "attractions": [
+      "City Palace",
+      "Lake Pichola Boat Ride",
+      "Bagore ki Haveli",
+      "Fateh Sagar Lake"
+    ],
+    "hidden_gems": [
+      "Sajjangarh Monsoon Palace",
+      "Badi Lake"
+    ]
+  },
+  {
     "id": "goa",
     "name": "Goa",
     "state": "Goa",
-    "country": "India",
-    "lat": 15.2993,
-    "lng": 74.1240,
-
+    "region": "west",
+    "lat": 15.4909,
+    "lng": 73.8278,
     "tags": [
-        "beaches",
-        "nightlife",
-        "luxury",
-        "party",
-        "seafood",
-        "water sports"
+      "beaches",
+      "nightlife",
+      "luxury",
+      "party",
+      "seafood",
+      "water sports",
+      "food"
     ],
-
     "moods": [
-        "luxury",
-        "party",
-        "fun",
-        "romantic"
+      "luxury",
+      "party",
+      "fun",
+      "romantic",
+      "relaxing"
     ],
-
     "groups": [
-        "friends",
-        "couple",
-        "solo"
+      "friends",
+      "couple",
+      "solo",
+      "family"
     ],
-
     "best_seasons": [
-        "winter",
-        "spring"
+      "winter",
+      "spring"
     ],
-
-    "ideal_days": [3, 4, 5],
-
+    "ideal_days": [
+      3,
+      4,
+      5
+    ],
     "base_cost": 22000,
-
-    "weather_profile": "Warm tropical beach climate",
-
     "popularity": 95,
-
     "rating": 4.8,
-
-    "image":
-    "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2",
-
-    "description":
-    "Beach parties, nightlife, seafood, luxury resorts, and water sports.",
-
+    "altitude_m": 7,
+    "weather_profile": "Warm tropical beach climate, heavy monsoon",
+    "image": null,
+    "description": "North Goa nightlife, South Goa quiet coves, Portuguese quarters, and seafood shacks.",
     "reviews": [
-        "Best destination for beach nightlife and parties.",
-        "Luxury resorts and cafes are excellent.",
-        "Great for friend groups and couples."
+      "Best destination for beach nightlife.",
+      "Resorts and cafes are excellent.",
+      "Great for friend groups and couples."
     ],
-
-    "hidden_gems": [
-        "Butterfly beach",
-        "Fontainhas",
-        "South Goa hidden cafes"
+    "pois": [
+      {
+        "name": "Baga Beach",
+        "type": "attraction",
+        "lat": 15.5553,
+        "lng": 73.7517,
+        "blurb": "Busy beach with shacks and water sports.",
+        "duration_min": 120,
+        "entry_cost": 0,
+        "id": "goa-0"
+      },
+      {
+        "name": "Anjuna Flea Market",
+        "type": "attraction",
+        "lat": 15.5733,
+        "lng": 73.7407,
+        "blurb": "Wednesday market and sunset cafes.",
+        "duration_min": 120,
+        "entry_cost": 0,
+        "id": "goa-1"
+      },
+      {
+        "name": "Fort Aguada",
+        "type": "attraction",
+        "lat": 15.492,
+        "lng": 73.7735,
+        "blurb": "Portuguese fort and lighthouse.",
+        "duration_min": 60,
+        "entry_cost": 0,
+        "id": "goa-2"
+      },
+      {
+        "name": "Fontainhas",
+        "type": "gem",
+        "lat": 15.496,
+        "lng": 73.831,
+        "blurb": "Colourful Latin quarter in Panjim.",
+        "duration_min": 90,
+        "entry_cost": 0,
+        "id": "goa-3"
+      },
+      {
+        "name": "Butterfly Beach",
+        "type": "gem",
+        "lat": 15.0195,
+        "lng": 74.015,
+        "blurb": "Hidden cove reachable by boat from Palolem.",
+        "duration_min": 150,
+        "entry_cost": 800,
+        "id": "goa-4"
+      },
+      {
+        "name": "Palolem Beach",
+        "type": "attraction",
+        "lat": 15.01,
+        "lng": 74.023,
+        "blurb": "Calm crescent beach in South Goa.",
+        "duration_min": 180,
+        "entry_cost": 0,
+        "id": "goa-5"
+      },
+      {
+        "name": "Dudhsagar Falls",
+        "type": "attraction",
+        "lat": 15.3144,
+        "lng": 74.3143,
+        "blurb": "Four-tier waterfall, best after monsoon.",
+        "duration_min": 300,
+        "entry_cost": 500,
+        "id": "goa-6"
+      },
+      {
+        "name": "Ritz Classic, Panjim",
+        "type": "food",
+        "lat": 15.498,
+        "lng": 73.827,
+        "blurb": "Goan fish thali institution.",
+        "duration_min": 60,
+        "entry_cost": 0,
+        "id": "goa-7"
+      }
     ],
-
-    "attractions": [
-        "Baga beach",
-        "Anjuna",
-        "Fort Aguada"
-    ],
-
     "hotels": [
-        {
-            "name": "Goa Beach Hostel",
-            "price": 1800,
-            "rating": 4.2,
-            "type": "budget"
-        },
-
-        {
-            "name": "Sea View Resort",
-            "price": 4500,
-            "rating": 4.5,
-            "type": "family"
-        },
-
-        {
-            "name": "Luxury Ocean Palace",
-            "price": 12000,
-            "rating": 4.9,
-            "type": "luxury"
-        }
-    ]
-},
-{
-    "id": "coorg",
-
-    "name": "Coorg",
-
-    "state": "Karnataka",
-
+      {
+        "name": "Goa Beach Hostel",
+        "price": 1800,
+        "rating": 4.2,
+        "type": "backpacking",
+        "lat": 15.553,
+        "lng": 73.755
+      },
+      {
+        "name": "Sea View Resort",
+        "price": 4500,
+        "rating": 4.5,
+        "type": "family",
+        "lat": 15.5,
+        "lng": 73.77
+      },
+      {
+        "name": "Luxury Ocean Palace",
+        "price": 12000,
+        "rating": 4.9,
+        "type": "luxury",
+        "lat": 15.015,
+        "lng": 74.02
+      },
+      {
+        "name": "Assagao Cowork Villa",
+        "price": 3200,
+        "rating": 4.6,
+        "type": "workcation",
+        "lat": 15.596,
+        "lng": 73.77
+      },
+      {
+        "name": "Panjim Budget Inn",
+        "price": 1500,
+        "rating": 4.0,
+        "type": "budget",
+        "lat": 15.497,
+        "lng": 73.829
+      }
+    ],
     "country": "India",
-
-    "lat": 12.3375,
-
-    "lng": 75.8069,
-
-    "tags": [
-        "nature",
-        "coffee",
-        "waterfalls",
-        "wildlife",
-        "photography",
-        "forest"
-    ],
-
-    "moods": [
-        "peaceful",
-        "relaxing",
-        "nature"
-    ],
-
-    "groups": [
-        "family",
-        "couple",
-        "friends"
-    ],
-
-    "best_seasons": [
-        "winter",
-        "monsoon"
-    ],
-
-    "ideal_days": [3, 4],
-
-    "base_cost": 16000,
-
-    "weather_profile":
-    "Cool forest and coffee-estate climate",
-
-    "popularity": 70,
-
-    "rating": 4.7,
-
-    "image":
-    "https://images.unsplash.com/photo-1506744038136-46273834b3fb",
-
-    "description":
-    "Coffee plantations, waterfalls, forest stays, wildlife, and peaceful nature escapes.",
-
-    "reviews": [
-        "Beautiful greenery and coffee estates.",
-        "Very peaceful and scenic.",
-        "Perfect for nature photography."
-    ],
-
-    "hidden_gems": [
-        "Mandalpatti sunrise",
-        "Coffee estate walks",
-        "Hidden waterfalls"
-    ],
-
     "attractions": [
-        "Abbey Falls",
-        "Raja Seat",
-        "Dubare Elephant Camp"
+      "Baga Beach",
+      "Anjuna Flea Market",
+      "Fort Aguada",
+      "Palolem Beach",
+      "Dudhsagar Falls"
     ],
-
-    "hotels": [
-        {
-            "name": "Coffee Estate Stay",
-            "price": 2200,
-            "rating": 4.4,
-            "type": "budget"
-        },
-
-        {
-            "name": "Forest Family Resort",
-            "price": 4200,
-            "rating": 4.6,
-            "type": "family"
-        },
-
-        {
-            "name": "Luxury Jungle Retreat",
-            "price": 9800,
-            "rating": 4.8,
-            "type": "luxury"
-        }
+    "hidden_gems": [
+      "Fontainhas",
+      "Butterfly Beach"
     ]
-}
+  },
+  {
+    "id": "coorg",
+    "name": "Coorg",
+    "state": "Karnataka",
+    "region": "south",
+    "lat": 12.4244,
+    "lng": 75.7382,
+    "tags": [
+      "nature",
+      "coffee",
+      "waterfalls",
+      "wildlife",
+      "photography",
+      "forest",
+      "peaceful"
+    ],
+    "moods": [
+      "peaceful",
+      "relaxing",
+      "romantic"
+    ],
+    "groups": [
+      "family",
+      "couple",
+      "friends"
+    ],
+    "best_seasons": [
+      "winter",
+      "autumn",
+      "monsoon"
+    ],
+    "ideal_days": [
+      3,
+      4
+    ],
+    "base_cost": 16000,
+    "popularity": 70,
+    "rating": 4.7,
+    "altitude_m": 1170,
+    "weather_profile": "Cool forest and coffee-estate climate",
+    "image": null,
+    "description": "Coffee-estate homestays, misty viewpoints, waterfalls, and a Tibetan settlement.",
+    "reviews": [
+      "Beautiful greenery and coffee estates.",
+      "Very peaceful and scenic.",
+      "Perfect for nature photography."
+    ],
+    "pois": [
+      {
+        "name": "Abbey Falls",
+        "type": "attraction",
+        "lat": 12.4567,
+        "lng": 75.719,
+        "blurb": "Waterfall in a coffee estate, 8 km from Madikeri.",
+        "duration_min": 60,
+        "entry_cost": 30,
+        "id": "coorg-0"
+      },
+      {
+        "name": "Raja's Seat",
+        "type": "attraction",
+        "lat": 12.4198,
+        "lng": 75.735,
+        "blurb": "Sunset garden viewpoint in Madikeri.",
+        "duration_min": 45,
+        "entry_cost": 10,
+        "id": "coorg-1"
+      },
+      {
+        "name": "Dubare Elephant Camp",
+        "type": "attraction",
+        "lat": 12.368,
+        "lng": 75.902,
+        "blurb": "Morning elephant bathing by the Kaveri.",
+        "duration_min": 120,
+        "entry_cost": 50,
+        "id": "coorg-2"
+      },
+      {
+        "name": "Mandalpatti Viewpoint",
+        "type": "gem",
+        "lat": 12.508,
+        "lng": 75.693,
+        "blurb": "Jeep ride to a misty sunrise ridge.",
+        "duration_min": 180,
+        "entry_cost": 1500,
+        "id": "coorg-3"
+      },
+      {
+        "name": "Namdroling Monastery",
+        "type": "attraction",
+        "lat": 12.43,
+        "lng": 76.095,
+        "blurb": "The Golden Temple of Bylakuppe.",
+        "duration_min": 90,
+        "entry_cost": 0,
+        "id": "coorg-4"
+      },
+      {
+        "name": "Coffee Estate Walk",
+        "type": "gem",
+        "lat": 12.41,
+        "lng": 75.75,
+        "blurb": "Guided plantation walk with tasting.",
+        "duration_min": 120,
+        "entry_cost": 500,
+        "id": "coorg-5"
+      }
+    ],
+    "hotels": [
+      {
+        "name": "Coffee Estate Stay",
+        "price": 2200,
+        "rating": 4.4,
+        "type": "budget",
+        "lat": 12.41,
+        "lng": 75.748
+      },
+      {
+        "name": "Forest Family Resort",
+        "price": 4200,
+        "rating": 4.6,
+        "type": "family",
+        "lat": 12.435,
+        "lng": 75.73
+      },
+      {
+        "name": "Luxury Jungle Retreat",
+        "price": 9800,
+        "rating": 4.8,
+        "type": "luxury",
+        "lat": 12.39,
+        "lng": 75.76
+      }
+    ],
+    "country": "India",
+    "attractions": [
+      "Abbey Falls",
+      "Raja's Seat",
+      "Dubare Elephant Camp",
+      "Namdroling Monastery"
+    ],
+    "hidden_gems": [
+      "Mandalpatti Viewpoint",
+      "Coffee Estate Walk"
+    ]
+  },
+  {
+    "id": "manali",
+    "name": "Manali",
+    "state": "Himachal Pradesh",
+    "region": "north",
+    "lat": 32.2432,
+    "lng": 77.1892,
+    "tags": [
+      "mountains",
+      "snow",
+      "adventure",
+      "trek",
+      "cafes",
+      "photography",
+      "nature"
+    ],
+    "moods": [
+      "adventurous",
+      "fun",
+      "romantic",
+      "relaxing"
+    ],
+    "groups": [
+      "friends",
+      "couple",
+      "family",
+      "solo"
+    ],
+    "best_seasons": [
+      "summer",
+      "winter",
+      "autumn",
+      "spring"
+    ],
+    "ideal_days": [
+      4,
+      5
+    ],
+    "base_cost": 17500,
+    "popularity": 92,
+    "rating": 4.6,
+    "altitude_m": 2050,
+    "weather_profile": "Snowy winters, mild summers",
+    "image": null,
+    "description": "Snow at Solang and Atal Tunnel, apple orchards, Old Manali cafes, and paragliding.",
+    "reviews": [
+      "Snow and adventure sports are the highlight.",
+      "Mall Road traffic is heavy in peak season.",
+      "Old Manali has the best cafes."
+    ],
+    "pois": [
+      {
+        "name": "Hadimba Temple",
+        "type": "attraction",
+        "lat": 32.248,
+        "lng": 77.181,
+        "blurb": "Wooden pagoda temple in a cedar forest.",
+        "duration_min": 45,
+        "entry_cost": 0,
+        "id": "manali-0"
+      },
+      {
+        "name": "Solang Valley",
+        "type": "attraction",
+        "lat": 32.3166,
+        "lng": 77.1576,
+        "blurb": "Paragliding in summer, skiing in winter.",
+        "duration_min": 240,
+        "entry_cost": 1500,
+        "id": "manali-1"
+      },
+      {
+        "name": "Atal Tunnel & Sissu",
+        "type": "attraction",
+        "lat": 32.474,
+        "lng": 77.125,
+        "blurb": "Cross to Lahaul for snow views; permit-free.",
+        "duration_min": 300,
+        "entry_cost": 0,
+        "id": "manali-2"
+      },
+      {
+        "name": "Old Manali",
+        "type": "food",
+        "lat": 32.255,
+        "lng": 77.181,
+        "blurb": "Cafes, live music, riverside guesthouses.",
+        "duration_min": 120,
+        "entry_cost": 0,
+        "id": "manali-3"
+      },
+      {
+        "name": "Jogini Falls",
+        "type": "gem",
+        "lat": 32.27,
+        "lng": 77.196,
+        "blurb": "Hike via Vashisht village.",
+        "duration_min": 180,
+        "entry_cost": 0,
+        "id": "manali-4"
+      },
+      {
+        "name": "Vashisht Hot Springs",
+        "type": "gem",
+        "lat": 32.262,
+        "lng": 77.188,
+        "blurb": "Public hot-water baths at a temple.",
+        "duration_min": 60,
+        "entry_cost": 0,
+        "id": "manali-5"
+      },
+      {
+        "name": "Rohtang Pass",
+        "type": "attraction",
+        "lat": 32.3716,
+        "lng": 77.2466,
+        "blurb": "Permit needed; closed in winter.",
+        "duration_min": 300,
+        "entry_cost": 550,
+        "id": "manali-6"
+      }
+    ],
+    "hotels": [
+      {
+        "name": "Old Manali Hostel",
+        "price": 1200,
+        "rating": 4.3,
+        "type": "backpacking",
+        "lat": 32.256,
+        "lng": 77.182
+      },
+      {
+        "name": "Orchard Family Cottage",
+        "price": 3400,
+        "rating": 4.5,
+        "type": "family",
+        "lat": 32.24,
+        "lng": 77.19
+      },
+      {
+        "name": "Snowpeak Spa Resort",
+        "price": 8800,
+        "rating": 4.8,
+        "type": "luxury",
+        "lat": 32.27,
+        "lng": 77.175
+      },
+      {
+        "name": "Vashisht Workcation Loft",
+        "price": 2300,
+        "rating": 4.5,
+        "type": "workcation",
+        "lat": 32.261,
+        "lng": 77.187
+      }
+    ],
+    "country": "India",
+    "attractions": [
+      "Hadimba Temple",
+      "Solang Valley",
+      "Atal Tunnel & Sissu",
+      "Rohtang Pass"
+    ],
+    "hidden_gems": [
+      "Jogini Falls",
+      "Vashisht Hot Springs"
+    ]
+  },
+  {
+    "id": "munnar",
+    "name": "Munnar",
+    "state": "Kerala",
+    "region": "south",
+    "lat": 10.0889,
+    "lng": 77.0595,
+    "tags": [
+      "tea",
+      "mountains",
+      "nature",
+      "peaceful",
+      "photography",
+      "wildlife",
+      "waterfalls"
+    ],
+    "moods": [
+      "peaceful",
+      "relaxing",
+      "romantic"
+    ],
+    "groups": [
+      "couple",
+      "family",
+      "friends"
+    ],
+    "best_seasons": [
+      "winter",
+      "autumn",
+      "spring"
+    ],
+    "ideal_days": [
+      2,
+      3
+    ],
+    "base_cost": 14500,
+    "popularity": 74,
+    "rating": 4.7,
+    "altitude_m": 1532,
+    "weather_profile": "Cool, misty tea-hill climate",
+    "image": null,
+    "description": "Rolling tea estates, Nilgiri tahr in Eravikulam, misty viewpoints and spice gardens.",
+    "reviews": [
+      "Tea gardens are stunning.",
+      "Roads are winding — carry motion-sickness tablets.",
+      "Very romantic and calm."
+    ],
+    "pois": [
+      {
+        "name": "Eravikulam National Park",
+        "type": "attraction",
+        "lat": 10.196,
+        "lng": 77.075,
+        "blurb": "Home of the Nilgiri tahr; closed Feb–Mar for calving.",
+        "duration_min": 150,
+        "entry_cost": 200,
+        "id": "munnar-0"
+      },
+      {
+        "name": "Tea Museum (KDHP)",
+        "type": "attraction",
+        "lat": 10.096,
+        "lng": 77.061,
+        "blurb": "How tea is made, with tasting.",
+        "duration_min": 60,
+        "entry_cost": 125,
+        "id": "munnar-1"
+      },
+      {
+        "name": "Mattupetty Dam",
+        "type": "attraction",
+        "lat": 10.106,
+        "lng": 77.124,
+        "blurb": "Boating and elephant sightings.",
+        "duration_min": 60,
+        "entry_cost": 0,
+        "id": "munnar-2"
+      },
+      {
+        "name": "Top Station",
+        "type": "attraction",
+        "lat": 10.125,
+        "lng": 77.244,
+        "blurb": "Edge-of-the-Ghats viewpoint into Tamil Nadu.",
+        "duration_min": 90,
+        "entry_cost": 0,
+        "id": "munnar-3"
+      },
+      {
+        "name": "Kolukkumalai Sunrise",
+        "type": "gem",
+        "lat": 10.07,
+        "lng": 77.23,
+        "blurb": "Highest organic tea estate; jeep only.",
+        "duration_min": 240,
+        "entry_cost": 2000,
+        "id": "munnar-4"
+      },
+      {
+        "name": "Attukad Waterfalls",
+        "type": "gem",
+        "lat": 10.051,
+        "lng": 77.039,
+        "blurb": "Quiet falls on the Pallivasal road.",
+        "duration_min": 60,
+        "entry_cost": 0,
+        "id": "munnar-5"
+      }
+    ],
+    "hotels": [
+      {
+        "name": "Tea Valley Budget Stay",
+        "price": 1300,
+        "rating": 4.1,
+        "type": "budget",
+        "lat": 10.087,
+        "lng": 77.061
+      },
+      {
+        "name": "Plantation Family Bungalow",
+        "price": 3800,
+        "rating": 4.6,
+        "type": "family",
+        "lat": 10.07,
+        "lng": 77.05
+      },
+      {
+        "name": "Cloud Forest Resort",
+        "price": 9000,
+        "rating": 4.8,
+        "type": "luxury",
+        "lat": 10.11,
+        "lng": 77.08
+      }
+    ],
+    "country": "India",
+    "attractions": [
+      "Eravikulam National Park",
+      "Tea Museum (KDHP)",
+      "Mattupetty Dam",
+      "Top Station"
+    ],
+    "hidden_gems": [
+      "Kolukkumalai Sunrise",
+      "Attukad Waterfalls"
+    ]
+  },
+  {
+    "id": "varanasi",
+    "name": "Varanasi",
+    "state": "Uttar Pradesh",
+    "region": "north",
+    "lat": 25.3176,
+    "lng": 82.9739,
+    "tags": [
+      "spiritual",
+      "culture",
+      "heritage",
+      "food",
+      "photography",
+      "river",
+      "budget"
+    ],
+    "moods": [
+      "spiritual",
+      "peaceful"
+    ],
+    "groups": [
+      "solo",
+      "family",
+      "friends",
+      "couple"
+    ],
+    "best_seasons": [
+      "winter",
+      "autumn",
+      "spring"
+    ],
+    "ideal_days": [
+      2,
+      3
+    ],
+    "base_cost": 10500,
+    "popularity": 82,
+    "rating": 4.6,
+    "altitude_m": 80,
+    "weather_profile": "Cold foggy winters, very hot summers",
+    "image": null,
+    "description": "Sunrise boats on the Ganga, the evening aarti, ancient lanes, and legendary street food.",
+    "reviews": [
+      "The sunrise boat ride is unforgettable.",
+      "Lanes are crowded and chaotic — embrace it.",
+      "Food is outstanding."
+    ],
+    "pois": [
+      {
+        "name": "Dashashwamedh Ghat Aarti",
+        "type": "attraction",
+        "lat": 25.3068,
+        "lng": 83.0104,
+        "blurb": "Grand evening aarti; take a boat for the best view.",
+        "duration_min": 90,
+        "entry_cost": 0,
+        "id": "varanasi-0"
+      },
+      {
+        "name": "Kashi Vishwanath Temple",
+        "type": "attraction",
+        "lat": 25.3109,
+        "lng": 83.0107,
+        "blurb": "Phones not allowed inside; use lockers.",
+        "duration_min": 90,
+        "entry_cost": 0,
+        "id": "varanasi-1"
+      },
+      {
+        "name": "Assi Ghat Sunrise",
+        "type": "attraction",
+        "lat": 25.2867,
+        "lng": 83.0068,
+        "blurb": "Subah-e-Banaras music and yoga at dawn.",
+        "duration_min": 90,
+        "entry_cost": 0,
+        "id": "varanasi-2"
+      },
+      {
+        "name": "Sarnath",
+        "type": "attraction",
+        "lat": 25.3762,
+        "lng": 83.0227,
+        "blurb": "Where the Buddha gave his first sermon.",
+        "duration_min": 150,
+        "entry_cost": 25,
+        "id": "varanasi-3"
+      },
+      {
+        "name": "Manikarnika Ghat",
+        "type": "gem",
+        "lat": 25.3103,
+        "lng": 83.0141,
+        "blurb": "The cremation ghat — observe respectfully, no photos.",
+        "duration_min": 30,
+        "entry_cost": 0,
+        "id": "varanasi-4"
+      },
+      {
+        "name": "Kachori Gali",
+        "type": "food",
+        "lat": 25.311,
+        "lng": 83.012,
+        "blurb": "Kachori-sabzi breakfast and jalebi.",
+        "duration_min": 45,
+        "entry_cost": 0,
+        "id": "varanasi-5"
+      },
+      {
+        "name": "Ramnagar Fort",
+        "type": "gem",
+        "lat": 25.2706,
+        "lng": 83.024,
+        "blurb": "Riverside fort and vintage car museum.",
+        "duration_min": 90,
+        "entry_cost": 75,
+        "id": "varanasi-6"
+      }
+    ],
+    "hotels": [
+      {
+        "name": "Ghat View Hostel",
+        "price": 800,
+        "rating": 4.2,
+        "type": "backpacking",
+        "lat": 25.29,
+        "lng": 83.006
+      },
+      {
+        "name": "Assi Family Guesthouse",
+        "price": 2200,
+        "rating": 4.4,
+        "type": "family",
+        "lat": 25.288,
+        "lng": 83.004
+      },
+      {
+        "name": "Heritage Ghat Palace",
+        "price": 8500,
+        "rating": 4.8,
+        "type": "luxury",
+        "lat": 25.305,
+        "lng": 83.011
+      },
+      {
+        "name": "Bhelupur Workstay",
+        "price": 1800,
+        "rating": 4.3,
+        "type": "workcation",
+        "lat": 25.295,
+        "lng": 82.999
+      }
+    ],
+    "country": "India",
+    "attractions": [
+      "Dashashwamedh Ghat Aarti",
+      "Kashi Vishwanath Temple",
+      "Assi Ghat Sunrise",
+      "Sarnath"
+    ],
+    "hidden_gems": [
+      "Manikarnika Ghat",
+      "Ramnagar Fort"
+    ]
+  },
+  {
+    "id": "pondicherry",
+    "name": "Pondicherry",
+    "state": "Puducherry",
+    "region": "south",
+    "lat": 11.9416,
+    "lng": 79.8083,
+    "tags": [
+      "beaches",
+      "cafes",
+      "heritage",
+      "culture",
+      "food",
+      "peaceful",
+      "photography"
+    ],
+    "moods": [
+      "relaxing",
+      "romantic",
+      "peaceful"
+    ],
+    "groups": [
+      "couple",
+      "friends",
+      "solo",
+      "family"
+    ],
+    "best_seasons": [
+      "winter",
+      "spring",
+      "autumn"
+    ],
+    "ideal_days": [
+      2,
+      3
+    ],
+    "base_cost": 12800,
+    "popularity": 73,
+    "rating": 4.5,
+    "altitude_m": 3,
+    "weather_profile": "Warm coastal; NE monsoon Oct–Dec",
+    "image": null,
+    "description": "French Quarter cafés, a seafront promenade, Auroville, and quiet beaches.",
+    "reviews": [
+      "White Town is beautiful for walks.",
+      "Beaches in town are rocky — head to Paradise or Serenity.",
+      "Great cafés and bakeries."
+    ],
+    "pois": [
+      {
+        "name": "Promenade Beach",
+        "type": "attraction",
+        "lat": 11.933,
+        "lng": 79.836,
+        "blurb": "Car-free evenings on the seafront.",
+        "duration_min": 60,
+        "entry_cost": 0,
+        "id": "pondicherry-0"
+      },
+      {
+        "name": "White Town",
+        "type": "attraction",
+        "lat": 11.934,
+        "lng": 79.834,
+        "blurb": "Mustard-yellow French colonial streets.",
+        "duration_min": 120,
+        "entry_cost": 0,
+        "id": "pondicherry-1"
+      },
+      {
+        "name": "Auroville & Matrimandir",
+        "type": "attraction",
+        "lat": 12.005,
+        "lng": 79.81,
+        "blurb": "Viewing point needs a free pass from the visitor centre.",
+        "duration_min": 180,
+        "entry_cost": 0,
+        "id": "pondicherry-2"
+      },
+      {
+        "name": "Paradise Beach",
+        "type": "gem",
+        "lat": 11.895,
+        "lng": 79.827,
+        "blurb": "Boat from Chunnambar backwaters.",
+        "duration_min": 180,
+        "entry_cost": 400,
+        "id": "pondicherry-3"
+      },
+      {
+        "name": "Serenity Beach",
+        "type": "gem",
+        "lat": 11.96,
+        "lng": 79.843,
+        "blurb": "Surfing lessons and quiet cafés.",
+        "duration_min": 120,
+        "entry_cost": 0,
+        "id": "pondicherry-4"
+      },
+      {
+        "name": "Rue Suffren Cafés",
+        "type": "food",
+        "lat": 11.932,
+        "lng": 79.833,
+        "blurb": "Bakeries and Franco-Tamil food.",
+        "duration_min": 60,
+        "entry_cost": 0,
+        "id": "pondicherry-5"
+      }
+    ],
+    "hotels": [
+      {
+        "name": "Surf Hostel Serenity",
+        "price": 1100,
+        "rating": 4.3,
+        "type": "backpacking",
+        "lat": 11.959,
+        "lng": 79.842
+      },
+      {
+        "name": "Tamil Quarter Homestay",
+        "price": 2700,
+        "rating": 4.5,
+        "type": "family",
+        "lat": 11.937,
+        "lng": 79.829
+      },
+      {
+        "name": "Le Colonial Heritage",
+        "price": 7600,
+        "rating": 4.8,
+        "type": "luxury",
+        "lat": 11.933,
+        "lng": 79.835
+      },
+      {
+        "name": "Auroville Cowork Stay",
+        "price": 2000,
+        "rating": 4.5,
+        "type": "workcation",
+        "lat": 12.006,
+        "lng": 79.812
+      }
+    ],
+    "country": "India",
+    "attractions": [
+      "Promenade Beach",
+      "White Town",
+      "Auroville & Matrimandir"
+    ],
+    "hidden_gems": [
+      "Paradise Beach",
+      "Serenity Beach"
+    ]
+  },
+  {
+    "id": "darjeeling",
+    "name": "Darjeeling",
+    "state": "West Bengal",
+    "region": "east",
+    "lat": 27.041,
+    "lng": 88.2663,
+    "tags": [
+      "mountains",
+      "tea",
+      "heritage",
+      "photography",
+      "peaceful",
+      "culture"
+    ],
+    "moods": [
+      "peaceful",
+      "relaxing",
+      "romantic"
+    ],
+    "groups": [
+      "family",
+      "couple",
+      "friends",
+      "solo"
+    ],
+    "best_seasons": [
+      "spring",
+      "autumn",
+      "winter"
+    ],
+    "ideal_days": [
+      3,
+      4
+    ],
+    "base_cost": 15500,
+    "popularity": 71,
+    "rating": 4.6,
+    "altitude_m": 2042,
+    "weather_profile": "Cool hill climate; clear Kanchenjunga views Oct–Dec",
+    "image": null,
+    "description": "Kanchenjunga sunrise, toy train rides, colonial tea estates, and momo cafés.",
+    "reviews": [
+      "Tiger Hill sunrise is worth the early alarm.",
+      "Toy train joyride is short but charming.",
+      "Can be foggy in monsoon."
+    ],
+    "pois": [
+      {
+        "name": "Tiger Hill Sunrise",
+        "type": "attraction",
+        "lat": 26.987,
+        "lng": 88.283,
+        "blurb": "Leave by 4am; Kanchenjunga lights up at dawn.",
+        "duration_min": 150,
+        "entry_cost": 0,
+        "id": "darjeeling-0"
+      },
+      {
+        "name": "Batasia Loop",
+        "type": "attraction",
+        "lat": 27.01,
+        "lng": 88.251,
+        "blurb": "Toy train spiral with war memorial.",
+        "duration_min": 45,
+        "entry_cost": 50,
+        "id": "darjeeling-1"
+      },
+      {
+        "name": "Happy Valley Tea Estate",
+        "type": "attraction",
+        "lat": 27.055,
+        "lng": 88.262,
+        "blurb": "Factory tour and tea tasting.",
+        "duration_min": 90,
+        "entry_cost": 100,
+        "id": "darjeeling-2"
+      },
+      {
+        "name": "Japanese Peace Pagoda",
+        "type": "gem",
+        "lat": 27.031,
+        "lng": 88.267,
+        "blurb": "Quiet hilltop pagoda.",
+        "duration_min": 45,
+        "entry_cost": 0,
+        "id": "darjeeling-3"
+      },
+      {
+        "name": "Padmaja Naidu Zoo",
+        "type": "attraction",
+        "lat": 27.058,
+        "lng": 88.257,
+        "blurb": "Red pandas and snow leopards.",
+        "duration_min": 90,
+        "entry_cost": 100,
+        "id": "darjeeling-4"
+      },
+      {
+        "name": "Glenary's, Chowrasta",
+        "type": "food",
+        "lat": 27.044,
+        "lng": 88.266,
+        "blurb": "Colonial bakery on the Mall.",
+        "duration_min": 60,
+        "entry_cost": 0,
+        "id": "darjeeling-5"
+      }
+    ],
+    "hotels": [
+      {
+        "name": "Mall Road Backpackers",
+        "price": 1200,
+        "rating": 4.2,
+        "type": "backpacking",
+        "lat": 27.043,
+        "lng": 88.265
+      },
+      {
+        "name": "Tea Estate Family Lodge",
+        "price": 3500,
+        "rating": 4.5,
+        "type": "family",
+        "lat": 27.05,
+        "lng": 88.26
+      },
+      {
+        "name": "Colonial Planter's Bungalow",
+        "price": 9500,
+        "rating": 4.8,
+        "type": "luxury",
+        "lat": 27.035,
+        "lng": 88.27
+      }
+    ],
+    "country": "India",
+    "attractions": [
+      "Tiger Hill Sunrise",
+      "Batasia Loop",
+      "Happy Valley Tea Estate",
+      "Padmaja Naidu Zoo"
+    ],
+    "hidden_gems": [
+      "Japanese Peace Pagoda"
+    ]
+  },
+  {
+    "id": "hampi",
+    "name": "Hampi",
+    "state": "Karnataka",
+    "region": "south",
+    "lat": 15.335,
+    "lng": 76.46,
+    "tags": [
+      "heritage",
+      "culture",
+      "photography",
+      "budget",
+      "backpacking",
+      "adventure"
+    ],
+    "moods": [
+      "adventurous",
+      "peaceful",
+      "relaxing"
+    ],
+    "groups": [
+      "friends",
+      "solo",
+      "couple"
+    ],
+    "best_seasons": [
+      "winter",
+      "autumn"
+    ],
+    "ideal_days": [
+      2,
+      3
+    ],
+    "base_cost": 9800,
+    "popularity": 62,
+    "rating": 4.7,
+    "altitude_m": 467,
+    "weather_profile": "Hot and dry; pleasant Nov–Feb",
+    "image": null,
+    "description": "Boulder landscapes and Vijayanagara temple ruins — best explored by bicycle.",
+    "reviews": [
+      "Surreal boulder landscapes.",
+      "Rent a bicycle or scooter — it is spread out.",
+      "Very hot after 11am."
+    ],
+    "pois": [
+      {
+        "name": "Virupaksha Temple",
+        "type": "attraction",
+        "lat": 15.335,
+        "lng": 76.459,
+        "blurb": "Living temple at the heart of the bazaar.",
+        "duration_min": 60,
+        "entry_cost": 0,
+        "id": "hampi-0"
+      },
+      {
+        "name": "Vittala Temple & Stone Chariot",
+        "type": "attraction",
+        "lat": 15.342,
+        "lng": 76.475,
+        "blurb": "The famous stone chariot and musical pillars.",
+        "duration_min": 120,
+        "entry_cost": 40,
+        "id": "hampi-1"
+      },
+      {
+        "name": "Matanga Hill Sunrise",
+        "type": "gem",
+        "lat": 15.334,
+        "lng": 76.468,
+        "blurb": "Steep scramble to the best sunrise in South India.",
+        "duration_min": 120,
+        "entry_cost": 0,
+        "id": "hampi-2"
+      },
+      {
+        "name": "Lotus Mahal & Elephant Stables",
+        "type": "attraction",
+        "lat": 15.319,
+        "lng": 76.472,
+        "blurb": "Royal Enclosure highlights.",
+        "duration_min": 90,
+        "entry_cost": 0,
+        "id": "hampi-3"
+      },
+      {
+        "name": "Anegundi Village",
+        "type": "gem",
+        "lat": 15.352,
+        "lng": 76.493,
+        "blurb": "Older-than-Hampi village across the river by coracle.",
+        "duration_min": 150,
+        "entry_cost": 0,
+        "id": "hampi-4"
+      },
+      {
+        "name": "Hippie Island (Virupapur Gaddi)",
+        "type": "food",
+        "lat": 15.342,
+        "lng": 76.456,
+        "blurb": "Riverside cafés and rice paddies.",
+        "duration_min": 120,
+        "entry_cost": 0,
+        "id": "hampi-5"
+      }
+    ],
+    "hotels": [
+      {
+        "name": "Boulder Backpackers",
+        "price": 900,
+        "rating": 4.2,
+        "type": "backpacking",
+        "lat": 15.34,
+        "lng": 76.455
+      },
+      {
+        "name": "Paddy Field Cottages",
+        "price": 2400,
+        "rating": 4.4,
+        "type": "family",
+        "lat": 15.345,
+        "lng": 76.452
+      },
+      {
+        "name": "Heritage Boulder Resort",
+        "price": 7200,
+        "rating": 4.8,
+        "type": "luxury",
+        "lat": 15.325,
+        "lng": 76.44
+      }
+    ],
+    "country": "India",
+    "attractions": [
+      "Virupaksha Temple",
+      "Vittala Temple & Stone Chariot",
+      "Lotus Mahal & Elephant Stables"
+    ],
+    "hidden_gems": [
+      "Matanga Hill Sunrise",
+      "Anegundi Village"
+    ]
+  },
+  {
+    "id": "havelock",
+    "name": "Havelock Island",
+    "state": "Andaman & Nicobar",
+    "region": "islands",
+    "lat": 11.967,
+    "lng": 92.987,
+    "tags": [
+      "beaches",
+      "water sports",
+      "nature",
+      "luxury",
+      "romantic",
+      "photography",
+      "adventure"
+    ],
+    "moods": [
+      "romantic",
+      "relaxing",
+      "adventurous",
+      "luxury"
+    ],
+    "groups": [
+      "couple",
+      "friends",
+      "family"
+    ],
+    "best_seasons": [
+      "winter",
+      "spring"
+    ],
+    "ideal_days": [
+      4,
+      5
+    ],
+    "base_cost": 32000,
+    "popularity": 68,
+    "rating": 4.9,
+    "altitude_m": 5,
+    "weather_profile": "Tropical; calm seas Nov–Apr",
+    "image": null,
+    "description": "Swaraj Dweep: white-sand Radhanagar beach, scuba diving, and coral snorkelling.",
+    "reviews": [
+      "Radhanagar beach is world class.",
+      "Book ferries early in peak season.",
+      "Diving is excellent value."
+    ],
+    "pois": [
+      {
+        "name": "Radhanagar Beach",
+        "type": "attraction",
+        "lat": 11.984,
+        "lng": 92.953,
+        "blurb": "Sunset beach, often ranked Asia's best.",
+        "duration_min": 180,
+        "entry_cost": 0,
+        "id": "havelock-0"
+      },
+      {
+        "name": "Elephant Beach",
+        "type": "attraction",
+        "lat": 12.01,
+        "lng": 92.969,
+        "blurb": "Snorkelling; boat or jungle walk.",
+        "duration_min": 180,
+        "entry_cost": 1000,
+        "id": "havelock-1"
+      },
+      {
+        "name": "Kalapathar Beach",
+        "type": "gem",
+        "lat": 11.953,
+        "lng": 93.015,
+        "blurb": "Quiet sunrise beach with black rocks.",
+        "duration_min": 90,
+        "entry_cost": 0,
+        "id": "havelock-2"
+      },
+      {
+        "name": "Scuba Dive Sites",
+        "type": "attraction",
+        "lat": 11.99,
+        "lng": 92.98,
+        "blurb": "Beginner dives at Nemo Reef.",
+        "duration_min": 240,
+        "entry_cost": 4500,
+        "id": "havelock-3"
+      },
+      {
+        "name": "Vijaynagar Beach",
+        "type": "gem",
+        "lat": 11.98,
+        "lng": 93.01,
+        "blurb": "Mangrove-edged, almost empty.",
+        "duration_min": 90,
+        "entry_cost": 0,
+        "id": "havelock-4"
+      },
+      {
+        "name": "Full Moon Café",
+        "type": "food",
+        "lat": 11.97,
+        "lng": 93.0,
+        "blurb": "Seafood near the jetty.",
+        "duration_min": 60,
+        "entry_cost": 0,
+        "id": "havelock-5"
+      }
+    ],
+    "hotels": [
+      {
+        "name": "Island Dorm",
+        "price": 1500,
+        "rating": 4.2,
+        "type": "backpacking",
+        "lat": 11.975,
+        "lng": 93.005
+      },
+      {
+        "name": "Beach Hut Family Stay",
+        "price": 4800,
+        "rating": 4.5,
+        "type": "family",
+        "lat": 11.982,
+        "lng": 93.01
+      },
+      {
+        "name": "Barefoot Lagoon Resort",
+        "price": 15000,
+        "rating": 4.9,
+        "type": "luxury",
+        "lat": 11.98,
+        "lng": 92.955
+      }
+    ],
+    "country": "India",
+    "attractions": [
+      "Radhanagar Beach",
+      "Elephant Beach",
+      "Scuba Dive Sites"
+    ],
+    "hidden_gems": [
+      "Kalapathar Beach",
+      "Vijaynagar Beach"
+    ]
+  },
+  {
+    "id": "leh",
+    "name": "Leh Ladakh",
+    "state": "Ladakh",
+    "region": "north",
+    "lat": 34.1526,
+    "lng": 77.5771,
+    "tags": [
+      "mountains",
+      "adventure",
+      "photography",
+      "spiritual",
+      "road trip",
+      "snow",
+      "lakes"
+    ],
+    "moods": [
+      "adventurous",
+      "spiritual",
+      "peaceful"
+    ],
+    "groups": [
+      "friends",
+      "solo",
+      "couple"
+    ],
+    "best_seasons": [
+      "summer",
+      "autumn"
+    ],
+    "ideal_days": [
+      5,
+      7
+    ],
+    "base_cost": 34000,
+    "popularity": 84,
+    "rating": 4.9,
+    "altitude_m": 3500,
+    "weather_profile": "High-altitude desert; very cold nights",
+    "image": null,
+    "description": "Monasteries, Pangong Tso, high passes and moonscapes — needs acclimatisation.",
+    "reviews": [
+      "Landscapes are out of this world.",
+      "Rest a full day on arrival for altitude.",
+      "Roads can close without warning."
+    ],
+    "pois": [
+      {
+        "name": "Shanti Stupa",
+        "type": "attraction",
+        "lat": 34.1735,
+        "lng": 77.575,
+        "blurb": "Sunset viewpoint over Leh.",
+        "duration_min": 60,
+        "entry_cost": 0,
+        "id": "leh-0"
+      },
+      {
+        "name": "Leh Palace",
+        "type": "attraction",
+        "lat": 34.165,
+        "lng": 77.585,
+        "blurb": "Nine-storey royal palace above the old town.",
+        "duration_min": 60,
+        "entry_cost": 25,
+        "id": "leh-1"
+      },
+      {
+        "name": "Thiksey Monastery",
+        "type": "attraction",
+        "lat": 34.056,
+        "lng": 77.667,
+        "blurb": "Morning prayers at 6am.",
+        "duration_min": 90,
+        "entry_cost": 30,
+        "id": "leh-2"
+      },
+      {
+        "name": "Hemis Monastery",
+        "type": "attraction",
+        "lat": 33.913,
+        "lng": 77.703,
+        "blurb": "Largest monastery in Ladakh.",
+        "duration_min": 90,
+        "entry_cost": 100,
+        "id": "leh-3"
+      },
+      {
+        "name": "Magnetic Hill & Sangam",
+        "type": "gem",
+        "lat": 34.25,
+        "lng": 77.35,
+        "blurb": "Indus–Zanskar confluence.",
+        "duration_min": 120,
+        "entry_cost": 0,
+        "id": "leh-4"
+      },
+      {
+        "name": "Pangong Tso",
+        "type": "attraction",
+        "lat": 33.759,
+        "lng": 78.667,
+        "blurb": "Inner Line Permit required; overnight trip.",
+        "duration_min": 600,
+        "entry_cost": 0,
+        "id": "leh-5"
+      },
+      {
+        "name": "Old Town Bakeries",
+        "type": "food",
+        "lat": 34.164,
+        "lng": 77.584,
+        "blurb": "Ladakhi bread and apricot jam.",
+        "duration_min": 45,
+        "entry_cost": 0,
+        "id": "leh-6"
+      }
+    ],
+    "hotels": [
+      {
+        "name": "Changspa Guesthouse",
+        "price": 1500,
+        "rating": 4.4,
+        "type": "backpacking",
+        "lat": 34.169,
+        "lng": 77.573
+      },
+      {
+        "name": "Ladakhi Family Homestay",
+        "price": 3200,
+        "rating": 4.6,
+        "type": "family",
+        "lat": 34.16,
+        "lng": 77.58
+      },
+      {
+        "name": "Himalayan Luxury Camp",
+        "price": 12500,
+        "rating": 4.8,
+        "type": "luxury",
+        "lat": 34.14,
+        "lng": 77.56
+      }
+    ],
+    "country": "India",
+    "attractions": [
+      "Shanti Stupa",
+      "Leh Palace",
+      "Thiksey Monastery",
+      "Hemis Monastery",
+      "Pangong Tso"
+    ],
+    "hidden_gems": [
+      "Magnetic Hill & Sangam"
+    ]
+  }
 ]

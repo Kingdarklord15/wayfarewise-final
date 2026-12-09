@@ -1,0 +1,4 @@
+# Optional: better offline embeddings for RAG + recommendations (~500 MB with torch).
+# Install with: pip install -r requirements-ml.txt  and set EMBEDDING_BACKEND=sentence-transformers (or leave "auto").
+-r requirements.txt
+sentence-transformers>=3.0

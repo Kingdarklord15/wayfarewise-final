@@ -1,596 +1,171 @@
-from services.validation_service import validate_trip_request
 import json
-import re
-import logging
 
-logger = logging.getLogger(__name__)
+from flask import Response, jsonify, request, stream_with_context
 
-from flask import (
-    Response,
-    jsonify,
-    request,
-    stream_with_context
-)
-
-from models.trip_model import (
-    save_search,
-    save_trip
-)
-
-from services.openai_service import generate_itinerary
-
-from services.data_service import DESTINATIONS
-
-from services.map_service import map_payload
-
-from services.openai_service import (
-    chat_answer,
-    generate_itinerary,
-    stream_chat_answer,
-    summarize_reviews,
-)
-
+from middleware.auth_middleware import optional_user
+from models.trip_model import save_search
+from services import rag
+from services.data_service import all_destinations, find_destination_in_text, get_destination, known_cities
+from services.itinerary_service import build_itinerary
+from services.map_service import overview_payload, trip_payload
+from services.query_parser import parse_message
 from services.recommendation_service import (
     budget_optimizer,
+    evaluate,
     hidden_gems,
     normalize_trip,
     recommend,
     recommend_hotels,
 )
-
 from services.weather_service import weather_for
 
 
-def all_destinations():
+def _body():
+    return request.get_json(silent=True) or {}
 
+
+def _destination_or_404(destination_id):
+    d = get_destination(destination_id)
+    if d is None:
+        return None, (jsonify({"message": f"Unknown destination '{destination_id}'"}), 404)
+    return d, None
+
+
+def catalogue():
     return jsonify({
-        "destinations": DESTINATIONS
+        "destinations": [
+            {k: d[k] for k in ("id", "name", "state", "region", "lat", "lng", "tags", "rating", "image", "description", "best_seasons")}
+            for d in all_destinations()
+        ],
+        "cities": known_cities(),
     })
 
 
 def recommendations():
-    try:
-        trip = normalize_trip(
-            request.get_json(silent=True) or {}
-        )
+    trip = normalize_trip(_body())
+    results = recommend(trip, limit=6)
+    user_id = optional_user()
+    if user_id:
+        save_search(user_id, trip)
+    return jsonify({"input": trip, "recommendations": results, "map": overview_payload(results, trip)})
 
-        import logging
 
-        logging.info(f"FULL TRIP = {trip}")
-
-        results = recommend(
-            trip,
-            limit=6
-        )
-
-        return jsonify({
-            "input": trip,
-            "recommendations": results,
-            "map": map_payload(results[:3])
-        })
-
-    except Exception as e:
-        import traceback
-        traceback.print_exc()
-
-        return jsonify({
-    "message": "Internal server error",
-    "code": "SERVER_ERROR",
-    "details": str(e)
-}), 500
+def trip_plan(destination_id):
+    """Everything the trip-detail view needs in one round trip."""
+    d, err = _destination_or_404(destination_id)
+    if err:
+        return err
+    trip = normalize_trip(_body())
+    itinerary = build_itinerary(d, trip)
+    return jsonify({
+        "destination": evaluate(destination_id, trip),
+        "itinerary": itinerary["days"],
+        "itinerary_mode": itinerary["mode"],
+        "itinerary_sources": itinerary["sources"],
+        "hotels": recommend_hotels(d, trip),
+        "hidden_gems": hidden_gems(d),
+        "budget": budget_optimizer(d, trip),
+        "weather": weather_for(d),
+        "map": trip_payload(d, trip, itinerary["days"]),
+    })
 
 
 def itinerary():
-    try:
+    body = _body()
+    trip = normalize_trip(body)
+    destination_id = body.get("destination_id")
+    if not destination_id:
+        destination_id = recommend(trip, limit=1)[0]["id"]
+    d, err = _destination_or_404(destination_id)
+    if err:
+        return err
+    plan = build_itinerary(d, trip)
+    return jsonify({"destination": evaluate(d["id"], trip), "itinerary": plan["days"], "mode": plan["mode"],
+                    "sources": plan["sources"], "budget": budget_optimizer(d, trip), "map": trip_payload(d, trip, plan["days"])})
 
-        payload = request.get_json(silent=True) or {}
 
-        trip = normalize_trip(payload)
+def hotels(destination_id):
+    d, err = _destination_or_404(destination_id)
+    return err or jsonify({"hotels": recommend_hotels(d, normalize_trip(_body()))})
 
-        errors = validate_trip_request(trip)
 
-        if errors:
-            return jsonify({
-                "message": "Validation failed",
-                "code": "VALIDATION_ERROR",
-                "details": errors
-            }), 400
+def gems(destination_id):
+    d, err = _destination_or_404(destination_id)
+    return err or jsonify({"hidden_gems": hidden_gems(d)})
 
-        destination_id = payload.get("destination_id")
 
-        destination = None
+def weather(destination_id):
+    d, err = _destination_or_404(destination_id)
+    return err or jsonify({"weather": weather_for(d)})
 
-        if destination_id:
-            destination = next(
-              (
-            d for d in DESTINATIONS
-            if d["id"] == destination_id
-             ),
-             None
-             )
 
-        if not destination:
-            results = recommend(
-                 trip,
-                 limit=1
-             )
+def budget(destination_id):
+    d, err = _destination_or_404(destination_id)
+    return err or jsonify(budget_optimizer(d, normalize_trip(_body())))
 
-            destination = results[0] if results else None
 
-        if not destination:
-            return jsonify({
-                "error": "No destination found"
-            }), 404
+# ------------------------------------------------------------------ chat (recs + RAG)
 
-        itinerary_data = generate_itinerary(
-            destination,
-            trip
+def _recommendation_context(results):
+    lines = []
+    for r in results:
+        c = r["estimated_cost"]
+        lines.append(
+            f"- {r['name']} ({r['state']}): {r['match_score']}% match; est. Rs. {c['total']:,} per traveller "
+            f"via {c['travel_mode']}; crowd {r['crowd_level']}; {r['weather_suggestion']} Why: {r['why_recommended']}"
         )
-
-        return jsonify({
-            "itinerary": itinerary_data
-        })
-
-    except Exception as e:
-        import traceback
-        traceback.print_exc()
-
-        return jsonify({
-    "message": "Internal server error",
-    "code": "SERVER_ERROR",
-    "details": str(e)
-}), 500
-# =========================================================
-# IMPROVED CHAT PARSER
-# =========================================================
-
-def trip_from_payload(message, payload):
-
-    trip = normalize_trip(
-        payload.get("preferences", {})
-    )
-
-    if not message:
-        return trip
-
-    lowered = message.lower()
-
-    # ---------- INTEREST DETECTION ----------
-    interest_keywords = {
-
-        # mountains
-        "mountain": "mountains",
-        "mountains": "mountains",
-        "hill": "mountains",
-        "snow": "snow",
-        "trek": "trek",
-        "trekking": "trek",
-        "forest": "forest",
-        "nature": "nature",
-        "waterfall": "waterfalls",
-        "wildlife": "wildlife",
-
-        # beaches
-        "beach": "beaches",
-        "beaches": "beaches",
-        "sea": "beaches",
-        "island": "beaches",
-
-        # cafes / food
-        "cafe": "cafes",
-        "cafes": "cafes",
-        "coffee": "coffee",
-        "food": "food",
-        "seafood": "seafood",
-
-        # luxury / romantic
-        "luxury": "luxury",
-        "romantic": "romantic",
-
-        # party
-        "party": "party",
-        "nightlife": "nightlife",
-        "fun": "fun",
-
-        # spiritual
-        "spiritual": "spiritual",
-        "temple": "spiritual",
-        "peaceful": "peaceful",
-
-        # photography
-        "photography": "photography",
-        "photo": "photography",
-
-        # adventure
-        "adventure": "adventure",
-        "rafting": "rafting",
-        "river": "river",
-
-        # culture
-        "culture": "culture",
-        "heritage": "heritage",
-        "shopping": "shopping",
-    }
-
-    # IMPORTANT FIX:
-    # DO NOT start with default interests
-    detected_interests = set()
-
-    for keyword, mapped in interest_keywords.items():
-
-        if keyword in lowered:
-            detected_interests.add(mapped)
-
-    # Only override if user actually mentioned interests
-    if detected_interests:
-
-        trip["interests"] = list(
-            detected_interests
-        )
-
-    # ---------- MOOD DETECTION ----------
-    mood_map = {
-
-        "peaceful": "peaceful",
-        "calm": "relaxing",
-        "relax": "relaxing",
-        "romantic": "romantic",
-        "luxury": "luxury",
-        "adventure": "adventurous",
-        "fun": "fun",
-        "party": "party",
-        "spiritual": "spiritual",
-        "nature": "peaceful",
-    }
-
-    detected_moods = []
-
-    for keyword, mood in mood_map.items():
-
-        if keyword in lowered:
-            detected_moods.append(mood)
-
-    if detected_moods:
-
-        trip["mood"] = " ".join(
-            detected_moods
-        )
-
-    # ---------- GROUP DETECTION ----------
-    if "family" in lowered:
-        trip["group_type"] = "family"
-
-    elif "couple" in lowered:
-        trip["group_type"] = "couple"
-
-    elif "solo" in lowered:
-        trip["group_type"] = "solo"
-
-    elif "friends" in lowered:
-        trip["group_type"] = "friends"
-
-    # ---------- BUDGET EXTRACTION ----------
-    budget_match = re.search(
-        r"(?:under|below|max|budget)\s*(?:rs\.?|₹)?\s*(\d+)",
-        lowered
-    )
-
-    if budget_match:
-
-        trip["budget"] = int(
-            budget_match.group(1)
-        )
-
-    # ---------- DAYS EXTRACTION ----------
-    days_match = re.search(
-        r"(\d+)\s*(?:days|day)",
-        lowered
-    )
-
-    if days_match:
-
-        trip["days"] = int(
-            days_match.group(1)
-        )
-
-    # ---------- SEASON DETECTION ----------
-    seasons = [
-        "summer",
-        "winter",
-        "spring",
-        "monsoon",
-        "autumn"
-    ]
-
-    for season in seasons:
-
-        if season in lowered:
-            trip["season"] = season
-            break
-
-    return trip
+    return "\n".join(lines)
 
 
-# =========================================================
-# CHAT
-# =========================================================
+def _fallback_intro(results):
+    lines = ["**Top matches for you**", ""]
+    for i, r in enumerate(results, 1):
+        c = r["estimated_cost"]
+        lines.append(f"{i}. **{r['name']}**: {r['match_score']}% match, about ₹{c['total']:,}, {r['crowd_level'].lower()} crowds")
+    return "\n".join(lines)
+
+
+def _chat_inputs(body):
+    message = str(body.get("message", "")).strip()[:1000]
+    trip = parse_message(message, body.get("preferences"))
+    mentioned = find_destination_in_text(message)
+    results = recommend(trip, limit=3, free_text=message)
+    focus = mentioned or [r["id"] for r in results]
+    # Retrieval is scoped to the places named in the message, or else to the recommended ones,
+    # plus general guides, so cited facts are about the places on screen.
+    sources = rag.retrieve(message, destination_ids=focus, boost_ids=focus)
+    return message, trip, results, sources
+
 
 def chat():
+    body = _body()
+    message, trip, results, sources = _chat_inputs(body)
+    if not message:
+        return jsonify({"message": "Message is required"}), 400
+    text = "".join(rag.stream_answer(message, sources, _recommendation_context(results), _fallback_intro(results)))
+    return jsonify({"answer": text, "recommendations": results, "sources": rag.public_sources(sources), "trip": trip})
 
-    payload = request.get_json(
-        silent=True
-    ) or {}
-
-    message = payload.get(
-        "message",
-        ""
-    )
-
-    trip = trip_from_payload(
-        message,
-        payload
-    )
-
-    answer, results = chat_answer(
-        message,
-        trip
-    )
-
-    return jsonify({
-        "answer": answer,
-        "recommendations": results
-    })
-
-
-# =========================================================
-# STREAM CHAT
-# =========================================================
 
 def chat_stream():
-
-    payload = request.get_json(
-        silent=True
-    ) or {}
-
-    message = payload.get(
-        "message",
-        ""
-    )
-
-    trip = trip_from_payload(
-        message,
-        payload
-    )
-
-    results = recommend(
-        trip,
-        limit=3
-    )
+    body = _body()
+    message, trip, results, sources = _chat_inputs(body)
+    if not message:
+        return jsonify({"message": "Message is required"}), 400
+    public = rag.public_sources(sources)
 
     def event(name, data):
-
-        return (
-            f"event: {name}\n"
-            f"data: {json.dumps(data)}\n\n"
-        )
+        return f"event: {name}\ndata: {json.dumps(data)}\n\n"
 
     @stream_with_context
     def generate():
-
-        yield event(
-            "meta",
-            {
-                "status": "started",
-                "recommendations": results
-            }
-        )
-
+        yield event("meta", {"recommendations": results, "sources": public, "trip": trip,
+                             "map": overview_payload(results, trip)})
         try:
+            for delta in rag.stream_answer(message, sources, _recommendation_context(results), _fallback_intro(results)):
+                yield event("delta", {"text": delta})
+            yield event("done", {"status": "completed"})
+        except Exception as exc:  # noqa: BLE001
+            yield event("error", {"message": str(exc)})
 
-            for delta in stream_chat_answer(
-                message,
-                trip
-            ):
-
-                if delta:
-
-                    yield event(
-                        "delta",
-                        {"text": delta}
-                    )
-
-            yield event(
-                "done",
-                {
-                    "status": "completed",
-                    "recommendations": results
-                }
-            )
-
-        except Exception as exc:
-
-            yield event(
-                "error",
-                {"message": str(exc)}
-            )
-
-    return Response(
-        generate(),
-        mimetype="text/event-stream",
-        headers={
-            "Cache-Control": "no-cache",
-            "X-Accel-Buffering": "no",
-        },
-    )
-
-
-# =========================================================
-# HOTELS
-# =========================================================
-
-def hotels(destination_id):
-
-    trip = normalize_trip(
-        request.get_json(silent=True) or {}
-    )
-
-    return jsonify({
-        "hotels": recommend_hotels(
-            destination_id,
-            trip
-        )
-    })
-
-
-# =========================================================
-# HIDDEN GEMS
-# =========================================================
-
-def gems(destination_id):
-
-    return jsonify({
-        "hidden_gems": hidden_gems(destination_id)
-    })
-
-
-# =========================================================
-# WEATHER
-# =========================================================
-
-def weather(destination_id):
-
-    destination = next(
-        (
-            item
-            for item in DESTINATIONS
-            if item["id"] == destination_id
-        ),
-        DESTINATIONS[0],
-    )
-
-    return jsonify({
-        "weather": weather_for(destination)
-    })
-
-
-# =========================================================
-# REVIEWS
-# =========================================================
-
-def reviews(destination_id):
-
-    destination = next(
-        (
-            item
-            for item in DESTINATIONS
-            if item["id"] == destination_id
-        ),
-        DESTINATIONS[0],
-    )
-
-    return jsonify({
-        "summary": summarize_reviews(destination),
-        "reviews": destination["reviews"]
-    })
-
-
-# =========================================================
-# BUDGET
-# =========================================================
-
-def budget(destination_id):
-
-    trip = normalize_trip(
-        request.get_json(silent=True) or {}
-    )
-
-    return jsonify(
-        budget_optimizer(
-            destination_id,
-            trip
-        )
-    )
-
-
-# =========================================================
-# CROWD
-# =========================================================
-
-def crowd(destination_id):
-
-    trip = normalize_trip(
-        request.get_json(silent=True) or {}
-    )
-
-    result = recommend(
-        trip,
-        limit=6
-    )
-
-    destination = next(
-        (
-            item
-            for item in result
-            if item["id"] == destination_id
-        ),
-        result[0]
-    )
-
-    return jsonify({
-        "destination": destination["name"],
-        "crowd_level": destination["crowd_level"]
-    })
-
-
-# =========================================================
-# MAPS
-# =========================================================
-
-def maps():
-
-    trip = normalize_trip(
-        request.get_json(silent=True) or {}
-    )
-
-    results = recommend(
-        trip,
-        limit=3
-    )
-
-    return jsonify(
-        map_payload(results)
-    )
-
-
-# =========================================================
-# SAVE TRIP
-# =========================================================
-
-def save_current_trip():
-
-    user_id = getattr(
-        request,
-        "user",
-        {}
-    ).get("user_id")
-
-    payload = request.get_json(
-        silent=True
-    ) or {}
-
-    saved = save_trip(
-        user_id,
-        payload
-    )
-
-    return jsonify({
-        "saved_trip": saved
-    }), 201
-
-def health():
-
-    return jsonify({
-        "status": "healthy",
-        "service": "WayfareWise API"
-    })
-
+    return Response(generate(), mimetype="text/event-stream",
+                    headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})

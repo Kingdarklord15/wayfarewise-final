@@ -1,269 +1,147 @@
-# ✈️ WayfareWise
+# WayfareWise
 
-> Discover destinations that match your vibe, not just your search query.
+WayfareWise plans trips across India around your budget, season, mood and company. It ranks destinations with an explainable scoring model, builds a day-by-day itinerary on an interactive map, and answers travel questions with **retrieval-augmented generation (RAG)** over a curated guide corpus, citing the guide section every answer comes from.
 
-WayfareWise is an AI-powered travel recommendation platform designed to help travelers find destinations that align with their interests, mood, budget, travel style, and trip duration. Instead of endlessly browsing travel blogs and social media, users can receive personalized destination suggestions and generate travel plans tailored to their preferences.
+It runs fully offline-capable: without an OpenAI key the chat still works (extractive, cited answers), embeddings fall back to a local vectorizer, weather falls back to estimates, and the database falls back to memory.
 
-Whether you're looking for a peaceful mountain retreat, a budget-friendly getaway, a cultural experience, or an adventurous vacation, WayfareWise helps you make better travel decisions with intelligent recommendations.
+## What's inside
 
----
+| Area | Highlights |
+|---|---|
+| **Recommendations** | 7 weighted signals (interests, budget, season, mood, semantic vibe, group, trip length) with a per-factor breakdown shown in the UI. Costs are computed from the real distance between your city and the destination, your hotel style and trip length. |
+| **RAG** | Markdown knowledge base → heading-aware chunking → **hybrid retrieval (BM25 + dense vectors, fused with reciprocal rank fusion)** → grounded generation with `[n]` citations. Destination-scoped search, query expansion for travel intents, on-disk embedding cache. |
+| **Itineraries** | Real coordinates for every sight, gem, food stop and stay. Stops are grouped by proximity and time budget per day; arrival/departure days are lighter; high-altitude trips (Leh) start with an acclimatisation day. Narrated by the LLM when available, grounded in the guides. |
+| **Interactive maps** | Leaflet with Streets / Night / Satellite styles (no API key needed), full-screen mode, score pins synced with the result list, colour-coded day routes, numbered stops, layer toggles (sights, gems, food, stays), route from your home city, click-to-focus in both directions, Google Maps directions per stop. |
+| **Live weather** | 5-day forecast from Open-Meteo (free, no key) with travel advice; cached 30 min. |
+| **Accounts** | JWT with expiry, hashed passwords, saved trips (open / delete), favourites, recent searches. Shareable trip links (`/trip/goa?days=4&…`). |
+| **Production** | Rate limiting, validation with field errors, structured error handling, health endpoint, Docker + Compose, GitHub Actions CI, 23 backend tests. |
 
-## 🌟 Problem Statement
+## Architecture
 
-Planning a trip can be overwhelming.
+```mermaid
+flowchart LR
+  UI[React + Vite\nLeaflet maps] -->|REST + SSE| API[Flask API]
+  API --> REC[Recommender\nweighted + semantic]
+  API --> IT[Itinerary builder]
+  API --> RAG[RAG pipeline]
+  RAG --> IDX[(Hybrid index\nBM25 + vectors)]
+  IDX --> KB[/knowledge/*.md/]
+  RAG --> LLM[OpenAI Responses API\noptional]
+  REC --> EMB[Embeddings\nOpenAI / MiniLM / hashing]
+  IDX --> EMB
+  API --> W[Open-Meteo weather]
+  API --> DB[(MongoDB\nor in-memory)]
+```
 
-Most travel platforms focus on bookings rather than helping users discover where they should actually go. Travelers often know how they want to feel during a trip but struggle to identify destinations that match their expectations.
+### How a chat message flows
 
-WayfareWise solves this problem by combining recommendation algorithms, travel data, weather insights, and AI-powered planning to create a smarter travel discovery experience.
+1. **Parse**: `query_parser.py` extracts budget ("under 25k"), days, season ("December" → winter), group, interests and origin city.
+2. **Recommend**: top 3 destinations for that trip.
+3. **Retrieve**: hybrid search over the guides, scoped to destinations named in the message (or to the recommended ones) plus general guides.
+4. **Generate**: the LLM answers only from the numbered sources and cites them. Without a key, the most relevant sentences are extracted and cited instead.
+5. **Stream**: Server-Sent Events send recommendations and sources first, then the answer token by token. The UI renders `[n]` as buttons that reveal the source passage.
 
----
+## Run it locally
 
-## 🚀 Features
+### Backend (Windows PowerShell)
 
-### 🎯 Smart Destination Matching
+```powershell
+cd backend
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+copy .env.example .env      # then edit values (OPENAI_API_KEY is optional)
+python app.py               # http://127.0.0.1:5000/api/health
+```
 
-Receive personalized destination recommendations based on:
-
-* Travel interests
-* Budget
-* Travel group
-* Mood
-* Season
-* Trip duration
-
----
-
-### 🤖 AI-Powered Travel Planning
-
-Generate customized travel itineraries tailored to the selected destination and travel preferences.
-
----
-
-### 🌦 Weather Intelligence
-
-View weather information before finalizing travel decisions.
-
-Features include:
-
-* Current weather conditions
-* Weather-aware travel planning
-* Destination suitability insights
-
----
-
-### 📍 Location-Based Intelligence
-
-Utilizes user preferences and destination context to recommend locations that better align with travel goals.
-
----
-
-### 🗺 Interactive Maps
-
-Visualize recommended destinations using integrated mapping services.
-
-Features include:
-
-* Destination visualization
-* Geographic exploration
-* Interactive destination discovery
-
----
-
-### 🔐 Secure Authentication
-
-User authentication system with:
-
-* Registration
-* Login
-* Protected routes
-* Session management
-
----
-
-### 🚧 Nearby Attraction Recommendations
-
-Suggest attractions and points of interest around selected destinations.
-
-**Status:** Under Development
-
----
-
-### 🚧 Intelligent Map Suggestions
-
-Future enhancement that will provide:
-
-* Smart route suggestions
-* Nearby destination intelligence
-* Attraction clustering
-* Interactive exploration assistance
-
-**Status:** Under Development
-
----
-
-## 🛠 Technology Stack
+Optional, better offline embeddings (~500 MB): `pip install -r requirements-ml.txt`.
 
 ### Frontend
 
-* React
-* Vite
-* React Router
-* Context API
-* CSS
-
-### Backend
-
-* Flask
-* Python
-* REST APIs
-
-### AI & Recommendation Engine
-
-* Embedding-based similarity matching
-* Weighted scoring system
-* Semantic recommendation engine
-
-### Data Layer
-
-* CSV-based destination dataset
-* JSON destination metadata
-
-### External Integrations
-
-* Weather APIs
-* Map APIs
-* OpenAI Embeddings
-
----
-
-## 📂 Project Structure
-
-```text
-WayfareWise
-│
-├── frontend
-│   ├── src
-│   │   ├── components
-│   │   ├── pages
-│   │   ├── services
-│   │   ├── hooks
-│   │   ├── context
-│   │   └── routes
-│   │
-│   └── public
-│
-├── backend
-│   ├── controllers
-│   ├── routes
-│   ├── services
-│   ├── data
-│   └── app.py
-│
-└── README.md
-```
-
----
-
-## 🧠 How Recommendations Work
-
-WayfareWise combines multiple factors to generate recommendations:
-
-1. User interests
-2. Travel mood
-3. Budget preferences
-4. Group type
-5. Season
-6. Trip duration
-
-The recommendation engine evaluates destination similarity and ranks destinations according to how well they align with the user's preferences.
-
----
-
-## ⚙️ Installation
-
-### Clone Repository
-
-```bash
-git clone https://github.com/kingdarklord15/WayfareWise.git
-cd WayfareWise
-```
-
----
-
-### Frontend Setup
-
-```bash
+```powershell
 cd frontend
-
 npm install
-
-npm run dev
+copy .env.example .env
+npm run dev                 # http://localhost:5173
 ```
 
----
+### Or everything with Docker
 
-### Backend Setup
+```bash
+docker compose up --build   # http://localhost:8080  (includes MongoDB)
+```
+
+### Tests
 
 ```bash
 cd backend
-
-pip install -r requirements.txt
-
-python app.py
+pip install -r requirements-dev.txt
+pytest -q
 ```
 
+## Adding knowledge (RAG)
+
+Drop a markdown file into `backend/knowledge/` with front matter:
+
+```markdown
 ---
-
-## 🔮 Future Roadmap
-
-Planned enhancements include:
-
-* Nearby attraction intelligence
-* Smart map recommendations
-* Hotel recommendation system
-* Flight integration
-* Real-time travel alerts
-* Group travel planning
-* AI travel chatbot
-* Destination review system
-* Travel budget optimization
-* Personalized travel history
-
---
-
-## 🎓 Learning Outcomes
-
-This project helped us gain experience with:
-
-* Full Stack Development
-* React Application Architecture
-* Flask Backend Development
-* REST API Design
-* Recommendation Systems
-* AI Integration
-* Authentication Systems
-* Data Processing
-* UI/UX Design
-* Team Collaboration
-
+title: Shimla travel guide
+destination: shimla        # or "general" for cross-destination guides
 ---
+# Shimla travel guide
+## Getting there
+...
+```
 
-##  Team
+Each `##` section becomes one or more chunks. Restart the backend, or call `POST /api/rag/reindex` with the `X-Admin-Token` header. The index is cached in `backend/.cache/` and rebuilt automatically when files or the embedding backend change.
 
-#  KDV
-#  MS
+To add a destination to the recommender and map, add an entry to `backend/data/destinations.json` (coordinates, tags, POIs, hotels). The `image` field accepts a photo URL; without one the UI draws a region-tinted tile.
 
-Both team members collaboratively contributed to all aspects of the project, including frontend development, backend development, AI integration, recommendation systems, UI/UX design, testing, validation, and overall system design.
+## Environment variables
 
----
+Backend (`backend/.env`):
 
-##  Acknowledgements
+| Variable | Default | Purpose |
+|---|---|---|
+| `SECRET_KEY`, `JWT_SECRET` | dev values | **Set long random values in production** |
+| `JWT_EXPIRES_DAYS` | 7 | Session length |
+| `MONGO_URI` | `mongodb://localhost:27017/wayfarewise` | Database |
+| `REQUIRE_DB` | false | Refuse to start without MongoDB instead of using memory |
+| `OPENAI_API_KEY` | empty | Enables LLM answers, itinerary narration and OpenAI embeddings |
+| `OPENAI_MODEL` | `gpt-4.1-mini` | Chat model |
+| `EMBEDDING_BACKEND` | auto | `openai`, `sentence-transformers`, `hashing` or `auto` |
+| `RAG_TOP_K` | 5 | Sources per answer |
+| `ADMIN_TOKEN` | empty | Required for `POST /api/rag/reindex` |
+| `LIVE_WEATHER` | true | Use Open-Meteo |
+| `RATE_LIMIT_PER_MIN` | 60 | Per IP per route |
+| `CORS_ORIGINS` | localhost:5173 | Comma-separated |
 
-Built as part of a travel technology project focused on intelligent destination discovery and personalized travel planning.
+Frontend (`frontend/.env`): `VITE_API_URL`, and optional `VITE_TILES_STREETS` / `VITE_TILES_DARK` / `VITE_TILES_SATELLITE` to use your own tile provider (e.g. MapTiler) for heavy production traffic.
 
-Our goal was simple:
+## API
 
-**Help people spend less time searching and more time exploring.**
-=======
-# wayfarewise-final
+```text
+GET  /api/health
+POST /api/auth/signup | /api/auth/login
+GET  /api/travel/destinations           catalogue + known cities
+POST /api/travel/recommendations        ranked matches + overview map
+POST /api/travel/plan/:destinationId    itinerary, stays, gems, budget, weather, trip map
+POST /api/travel/chat                   recommendations + cited RAG answer
+POST /api/travel/chat/stream            same, as Server-Sent Events
+POST /api/rag/ask                       { question, destination_id? }
+POST /api/rag/search                    raw retrieval results
+GET  /api/rag/stats
+POST /api/rag/reindex                   admin
+GET  /api/user/dashboard                auth
+POST /api/user/trips   DELETE /api/user/trips/:id
+POST /api/user/favorite   DELETE /api/user/favorite/:name
+```
 
+## Deploying
+
+- **Backend** (Render, Railway, Fly): use the Dockerfile, or `gunicorn app:app --workers 2 --threads 8 --timeout 120`. Set `MONGO_URI` (MongoDB Atlas), `JWT_SECRET`, `SECRET_KEY`, `REQUIRE_DB=true`, `CORS_ORIGINS`.
+- **Frontend** (Vercel/Netlify): `npm run build`, set `VITE_API_URL=https://your-api/api`. `vercel.json` handles client-side routes.
+
+## Data notes
+
+Hotel names, prices and costs are illustrative planning estimates; the guides are a curated starter corpus. Always check current prices, permits and road conditions before booking.

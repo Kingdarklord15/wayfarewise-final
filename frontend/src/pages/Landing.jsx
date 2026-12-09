@@ -1,92 +1,98 @@
-import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
-import Hero from "../components/Hero.jsx";
-import { cardPop, fadeUp, stagger } from "../animations/variants";
+import { ArrowUp } from "lucide-react";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import ExploreMap from "../components/map/ExploreMap";
+import useCatalogue from "../hooks/useCatalogue";
 
+const EXAMPLES = [
+  "Quiet hills for 3 days from Delhi, under ₹12k",
+  "Honeymoon by the water in February",
+  "Snow and adventure with friends, a week",
+  "Temples, food and old streets on a budget"
+];
 
-  const features = [
-  [
-    "Smart Recommendations",
-    "Get personalized destination suggestions based on your budget, interests, season, and travel preferences."
-  ],
-  [
-    "Trip Planner",
-    "Create detailed day-by-day itineraries including attractions, activities, dining options, and experiences."
-  ],
-  [
-    "Destination Insights",
-    "Explore key destination details, ratings, travel suitability, and popular highlights."
-  ],
-  [
-    "Preference-Based Matching",
-    "Discover destinations that align with your mood, interests, preferred season, and travel style."
-  ],
-  [
-    "Budget Management",
-    "Compare travel choices and find destinations that fit within your spending plan."
-  ],
-  [
-    "Interactive Navigation",
-    "Browse destinations, attractions, and recommended routes through interactive maps."
-  ]
+const STEPS = [
+  ["Say what you want", "Fill in a few preferences or just describe the trip. Budget, days, season, mood, who's coming."],
+  ["Compare real matches", "Every destination is scored on the same factors, with the cost worked out from your city. You see why each one ranks where it does."],
+  ["Get a plan on the map", "Open a match for a day-by-day route, stays, a budget split and live weather. Ask the guide anything; it shows where the answer came from."]
 ];
 
 export default function Landing() {
-  return (
-    <>
-      <Hero />
-      <main className="mx-auto w-[min(1180px,calc(100%-32px))] py-20">
-        <motion.section variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true }} className="grid gap-5 md:grid-cols-3">
-          {features.map(([title, text]) => (
-            <motion.article variants={cardPop} whileHover={{ y: -8, scale: 1.02 }} key={title} className="soft-card shine rounded-lg p-6">
-              <div className="mb-5 grid h-12 w-12 place-items-center rounded-lg bg-aqua text-lg font-black text-night">
-                {title.slice(0, 2)}
-              </div>
-              <h3 className="text-xl font-black">{title}</h3>
-              <p className="mt-3 text-sm text-white/65">{text}</p>
-            </motion.article>
-          ))}
-        </motion.section>
-        <motion.section
-          initial={{ opacity: 0, y: 36 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-120px" }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-20 overflow-hidden rounded-lg border border-white/10 bg-white/5 p-8 md:p-12"
-        >
-          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-            <div>
+  const navigate = useNavigate();
+  const [prompt, setPrompt] = useState("");
+  const catalogue = useCatalogue();
 
-              <h2 className="mt-3 text-4xl font-black leading-tight md:text-5xl">From vague travel intent to a full trip plan.</h2>
-              <p className="mt-5 text-white/68">
-                Users can enter their budget, travel style,
-                season, group type, and interests to receive
-                AI-ranked destinations, personalized itineraries,
-                travel insights, and interactive trip planning tools.
-              </p>
-              <Link to="/planner" className="btn-primary mt-7 inline-flex">
-                Try the Planner
-              </Link>
-            </div>
-            <div className="grid gap-3">
-              {["Travel preferences", "Destination Ranking", "Trip Recommendations", "Itinerary Creation", "Save trip"].map((step, index) => (
-                <motion.div
-                  key={step}
-                  initial={{ opacity: 0, x: 24 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.07 }}
-                  whileHover={{ x: 6 }}
-                  className="flex items-center gap-4 rounded-lg bg-white/10 p-4"
-                >
-                  <span className="grid h-10 w-10 place-items-center rounded-lg bg-coral font-black text-night">{index + 1}</span>
-                  <span className="font-bold">{step}</span>
-                </motion.div>
-              ))}
-            </div>
+  const go = (text) => {
+    const t = (text ?? prompt).trim();
+    navigate(t ? `/planner?ask=${encodeURIComponent(t)}` : "/planner");
+  };
+
+  return (
+    <main>
+      <section className="mx-auto grid max-w-[1440px] gap-8 px-5 py-10 lg:grid-cols-[minmax(0,560px)_1fr] lg:items-center lg:px-8 lg:py-14">
+        <div>
+          <h1 className="font-display text-[2.75rem] font-extrabold leading-[1.02] sm:text-6xl">
+            Tell us the trip.
+            <br />
+            We'll find the place.
+          </h1>
+          <p className="mt-5 max-w-[52ch] text-lg text-ink-soft">
+            WayfareWise weighs {catalogue.destinations.length || 16} Indian destinations against your budget, season, mood and company, then lays out a day-by-day plan on a map.
+          </p>
+
+          <form
+            className="mt-7 flex items-center gap-2 rounded-2xl border-2 border-ink bg-white p-2 shadow-card focus-within:border-peacock"
+            onSubmit={(e) => { e.preventDefault(); go(); }}
+          >
+            <label htmlFor="hero-ask" className="sr-only">Describe your trip</label>
+            <input
+              id="hero-ask"
+              className="h-12 flex-1 bg-transparent px-3 text-lg outline-none placeholder:text-ink-faint"
+              placeholder="Describe your trip…"
+              value={prompt}
+              onChange={(e) => setPrompt(e.target.value)}
+            />
+            <button type="submit" className="btn-primary h-12 px-5 text-lg">
+              Plan it <ArrowUp className="h-5 w-5 rotate-45" />
+            </button>
+          </form>
+
+          <div className="mt-4 flex flex-wrap gap-2">
+            {EXAMPLES.map((e) => (
+              <button key={e} type="button" onClick={() => go(e)} className="chip-off">{e}</button>
+            ))}
           </div>
-        </motion.section>
-      </main>
-    </>
+          <p className="mt-6 text-ink-soft">
+            Prefer knobs and sliders? <Link to="/planner" className="font-bold text-peacock underline">Open the planner</Link>.
+          </p>
+        </div>
+
+        <div className="relative h-[420px] overflow-hidden rounded-3xl border border-line shadow-lift lg:h-[600px]">
+          <ExploreMap className="h-full" catalogue={catalogue.destinations} onSelect={(d) => navigate(`/trip/${d.id}`)} />
+          <p className="pointer-events-none absolute bottom-4 left-4 z-[500] rounded-xl bg-white/95 px-3 py-2 text-sm font-bold shadow-card">
+            Tap a pin to open a sample plan
+          </p>
+        </div>
+      </section>
+
+      <section className="border-t border-line bg-white">
+        <div className="mx-auto max-w-[1440px] px-5 py-16 lg:px-8">
+          <h2 className="text-3xl font-extrabold">How it works</h2>
+          <ol className="mt-8 grid gap-8 md:grid-cols-3">
+            {STEPS.map(([title, text], i) => (
+              <li key={title} className="border-t-[3px] border-ink pt-4">
+                <span className="font-display text-5xl font-extrabold text-marigold">{i + 1}</span>
+                <h3 className="mt-2 text-xl font-bold">{title}</h3>
+                <p className="mt-2 text-ink-soft">{text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <footer className="border-t border-line px-5 py-8 text-center text-sm text-ink-faint">
+        Costs, stays and timings are estimates for planning. Check prices, permits and road conditions before you book.
+      </footer>
+    </main>
   );
 }

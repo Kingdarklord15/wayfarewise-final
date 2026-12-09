@@ -7,9 +7,9 @@ venv/
 .venv/
 __pycache__/
 *.pyc
+.pytest_cache/
+backend/.cache/
 .DS_Store
 .vercel/
 .idea/
 .vscode/
-.vite/
-embedding_service_backup.py

@@ -1,0 +1,37 @@
+# One-command local stack: docker compose up --build  ->  http://localhost:8080
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      MONGO_URI: mongodb://mongo:27017/wayfarewise
+      REQUIRE_DB: "true"
+      CORS_ORIGINS: http://localhost:8080
+      FLASK_DEBUG: "false"
+    volumes:
+      - rag-cache:/app/.cache
+    depends_on:
+      - mongo
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: /api
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  mongo-data:
+  rag-cache:
