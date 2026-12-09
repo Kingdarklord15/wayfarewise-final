@@ -1,28 +1,32 @@
-from datetime import datetime
+from datetime import datetime, timezone
 
+from pymongo.errors import DuplicateKeyError
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from config.db import get_db
 
 
+class EmailTaken(Exception):
+    pass
+
+
 def create_user(name, email, password):
-    db = get_db()
     user = {
         "name": name.strip(),
         "email": email.strip().lower(),
         "password": generate_password_hash(password),
-        "favorites": [],
-        "recent_searches": [],
-        "created_at": datetime.utcnow(),
+        "created_at": datetime.now(timezone.utc),
     }
-    result = db.users.insert_one(user)
+    try:
+        result = get_db().users.insert_one(user)
+    except DuplicateKeyError as exc:
+        raise EmailTaken from exc
     user["_id"] = result.inserted_id
     return serialize_user(user)
 
 
 def find_user_by_email(email):
-    user = get_db().users.find_one({"email": email.strip().lower()})
-    return user
+    return get_db().users.find_one({"email": email.strip().lower()})
 
 
 def verify_password(user, password):
@@ -30,10 +34,4 @@ def verify_password(user, password):
 
 
 def serialize_user(user):
-    return {
-        "id": str(user.get("_id")),
-        "name": user.get("name", ""),
-        "email": user.get("email", ""),
-        "favorites": user.get("favorites", []),
-        "recent_searches": user.get("recent_searches", []),
-    }
+    return {"id": str(user.get("_id")), "name": user.get("name", ""), "email": user.get("email", "")}

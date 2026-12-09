@@ -1,32 +1,47 @@
-def map_payload(destinations):
-    markers = []
-    for destination in destinations:
-        markers.append(
-            {
-                "id": destination["id"],
-                "name": destination["name"],
-                "lat": destination["lat"],
-                "lng": destination["lng"],
-                "type": "destination",
-                "score": destination.get("match_score", destination.get("rating", 4.5)),
-            }
-        )
-        for index, attraction in enumerate(destination.get("attractions", [])[:2]):
-            markers.append(
-                {
-                    "id": f"{destination['id']}-attraction-{index}",
-                    "name": attraction,
-                    "lat": destination["lat"] + 0.02 * (index + 1),
-                    "lng": destination["lng"] - 0.02 * (index + 1),
-                    "type": "attraction",
-                    "score": 4.4,
-                }
-            )
+"""Map payloads consumed by the Leaflet frontend."""
+from services.data_service import city_coords
+
+
+def overview_payload(results, trip=None):
+    """Markers for a list of recommended destinations (explore map)."""
+    origin = city_coords(trip["from_city"]) if trip else None
     return {
-        "center": {
-            "lat": destinations[0]["lat"] if destinations else 28.6139,
-            "lng": destinations[0]["lng"] if destinations else 77.2090,
-        },
-        "markers": markers,
-        "route": markers[:4],
+        "origin": {"name": trip["from_city"], "lat": origin[0], "lng": origin[1]} if origin else None,
+        "destinations": [
+            {
+                "id": r["id"], "name": r["name"], "state": r["state"], "lat": r["lat"], "lng": r["lng"],
+                "score": r.get("match_score"), "cost": r.get("estimated_cost", {}).get("total"),
+                "crowd": r.get("crowd_level"), "image": r.get("image"),
+            }
+            for r in results
+        ],
+    }
+
+
+def trip_payload(destination, trip, itinerary_days=None):
+    origin = city_coords(trip["from_city"])
+    pois = [
+        {"id": p["id"], "name": p["name"], "type": p["type"], "lat": p["lat"], "lng": p["lng"],
+         "blurb": p["blurb"], "duration_min": p.get("duration_min"), "entry_cost": p.get("entry_cost", 0)}
+        for p in destination["pois"]
+    ]
+    hotels = [
+        {"id": f"{destination['id']}-hotel-{i}", "name": h["name"], "type": "hotel", "lat": h["lat"],
+         "lng": h["lng"], "price": h["price"], "rating": h["rating"], "style": h["type"]}
+        for i, h in enumerate(destination["hotels"])
+    ]
+    routes = []
+    for day in itinerary_days or []:
+        routes.append({
+            "day": day["day"], "color": day["color"],
+            "path": [[s["lat"], s["lng"]] for s in day["stops"]],
+            "stop_ids": [s["id"] for s in day["stops"]],
+        })
+    return {
+        "center": {"lat": destination["lat"], "lng": destination["lng"]},
+        "destination": {"id": destination["id"], "name": destination["name"], "lat": destination["lat"], "lng": destination["lng"]},
+        "origin": {"name": trip["from_city"], "lat": origin[0], "lng": origin[1]} if origin else None,
+        "pois": pois,
+        "hotels": hotels,
+        "routes": routes,
     }
